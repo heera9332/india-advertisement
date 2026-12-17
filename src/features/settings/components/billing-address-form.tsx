@@ -29,7 +29,7 @@ import {
   type BillingAddressFormValues,
 } from "../schemas/address.schema"
 import type { BillingAddress } from "../types/address"
-import { COUNTRIES, getStatesForCountry } from "../data/countries"
+import { COUNTRIES, getCitiesForState, getStatesForCountry } from "../data/countries"
 import { formatAddress } from "../data/initial-addresses"
 
 interface BillingAddressFormProps {
@@ -74,9 +74,13 @@ export function BillingAddressForm({
   })
 
   const selectedCountry = watch("country")
+  const selectedState = watch("state")
   const availableStates = React.useMemo(() => {
     return getStatesForCountry(selectedCountry)
   }, [selectedCountry])
+  const availableCities = React.useMemo(() => {
+    return getCitiesForState(selectedCountry, selectedState)
+  }, [selectedCountry, selectedState])
 
   const currentValues = watch()
 
@@ -225,8 +229,10 @@ export function BillingAddressForm({
                     const newStates = getStatesForCountry(val)
                     if (newStates.length > 0) {
                       setValue("state", newStates[0].name)
+                      setValue("city", newStates[0].cities?.[0] ?? "")
                     } else {
                       setValue("state", "")
+                      setValue("city", "")
                     }
                   }
                 }}
@@ -297,13 +303,41 @@ export function BillingAddressForm({
             <Label htmlFor="billing_city" className="text-xs">
               {t("city")} <span className="text-destructive">*</span>
             </Label>
-            <Input
-              id="billing_city"
-              {...register("city")}
-              className="text-xs"
-              placeholder="e.g. San Francisco"
-              aria-invalid={!!errors.city}
-            />
+            {availableCities.length > 0 ? (
+              <Controller
+                control={control}
+                name="city"
+                render={({ field }) => (
+                  <Select
+                    value={field.value}
+                    onValueChange={(val) => {
+                      if (typeof val === "string") {
+                        field.onChange(val)
+                      }
+                    }}
+                  >
+                    <SelectTrigger id="billing_city" className="text-xs">
+                      <SelectValue placeholder="Select city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableCities.map((cityName) => (
+                        <SelectItem key={cityName} value={cityName}>
+                          {cityName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            ) : (
+              <Input
+                id="billing_city"
+                {...register("city")}
+                className="text-xs"
+                placeholder="e.g. Sagar"
+                aria-invalid={!!errors.city}
+              />
+            )}
             {errors.city && (
               <p className="text-[11px] text-destructive">
                 {errors.city.message}
@@ -326,6 +360,12 @@ export function BillingAddressForm({
                     onValueChange={(val) => {
                       if (typeof val === "string") {
                         field.onChange(val)
+                        const nextCities = getCitiesForState(selectedCountry, val)
+                        if (nextCities.length > 0) {
+                          setValue("city", nextCities[0], { shouldDirty: true })
+                        } else {
+                          setValue("city", "", { shouldDirty: true })
+                        }
                       }
                     }}
                   >
@@ -367,7 +407,7 @@ export function BillingAddressForm({
               id="billing_postcode"
               {...register("postcode")}
               className="text-xs"
-              placeholder="e.g. 94105"
+              placeholder="e.g. 470001"
               aria-invalid={!!errors.postcode}
             />
             {errors.postcode && (
@@ -390,7 +430,7 @@ export function BillingAddressForm({
               type="tel"
               {...register("phone")}
               className="text-xs"
-              placeholder="+1 (555) 349-8821"
+              placeholder="+91 98260 41200"
               aria-invalid={!!errors.phone}
             />
             {errors.phone && (
@@ -436,7 +476,7 @@ export function BillingAddressForm({
             id="billing_vat_id"
             {...register("vatId")}
             className="text-xs max-w-sm"
-            placeholder="e.g. US941058821 / GB123456789"
+            placeholder="e.g. 23AAAAA0000A1Z5"
             aria-invalid={!!errors.vatId}
           />
           {errors.vatId ? (

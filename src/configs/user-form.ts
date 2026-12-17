@@ -35,12 +35,12 @@ export const userFormFields: FormFieldsConfig<UserFormValues> = [
         value: "admin",
       },
       {
-        label: "Manager",
-        value: "manager",
+        label: "Vendor",
+        value: "vendor",
       },
       {
-        label: "Cashier",
-        value: "cashier",
+        label: "Customer",
+        value: "customer",
       },
     ],
     required: true,

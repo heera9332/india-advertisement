@@ -2,41 +2,42 @@ import type { BillingAddress, ShippingAddress, UserProfileData } from "../types/
 import { getCountryByCode } from "./countries"
 
 export const INITIAL_USER_PROFILE: UserProfileData = {
-  username: "adminkit",
+  username: "heera",
+  displayName: "Heera Singh",
   fullName: "Heera Singh",
-  email: "heera-singh@zoro-dev.com",
-  phone: "+1 (555) 349-8821",
-  bio: "Full-stack engineer & creator of AdminKit. Building accessible, enterprise-grade dashboards with Next.js 16.",
+  email: "heera9331@gmail.com",
+  phone: "+91 98260 41200",
+  bio: "Managing verified business listings and local advertising across India Advertisement.",
   avatarUrl: "/avatars/01.png",
 }
 
 export const INITIAL_BILLING_ADDRESS: BillingAddress = {
   firstName: "Heera",
   lastName: "Singh",
-  company: "Zoro Dev Technologies Inc.",
-  country: "US",
-  address1: "525 Market Street, Suite 1900",
-  address2: "Floor 19, Office 402",
-  city: "San Francisco",
-  state: "California",
-  postcode: "94105",
-  phone: "+1 (555) 349-8821",
-  email: "billing@zoro-dev.com",
-  vatId: "US941058821",
+  company: "India Advertisement Network",
+  country: "IN",
+  address1: "Civil Lines, Main Market Road",
+  address2: "Near District Collectorate",
+  city: "Sagar",
+  state: "Madhya Pradesh",
+  postcode: "470001",
+  phone: "+91 98260 41200",
+  email: "billing@indiaadvertisement.in",
+  vatId: "23AAAAA0000A1Z5",
 }
 
 export const INITIAL_SHIPPING_ADDRESS: ShippingAddress = {
   sameAsBilling: false,
   firstName: "Heera",
   lastName: "Singh",
-  company: "Zoro Dev Technologies Inc.",
-  country: "US",
-  address1: "789 Logistics Hub Blvd",
-  address2: "Building 4, Dock C",
-  city: "San Francisco",
-  state: "California",
-  postcode: "94107",
-  notes: "Please deliver between 9 AM and 5 PM on weekdays. Ring dock bell upon arrival.",
+  company: "India Advertisement Network",
+  country: "IN",
+  address1: "MP Nagar Zone II, Plot 42",
+  address2: "2nd Floor, Operations Desk",
+  city: "Bhopal",
+  state: "Madhya Pradesh",
+  postcode: "462011",
+  notes: "Deliver during business hours (10 AM - 6 PM IST).",
 }
 
 export interface FormattableAddress {

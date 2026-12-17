@@ -1,4 +1,5 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
+import { INDIA_COUNTRY, INDIA_STATES } from '@/data/india-locations'
 
 export const USER_ROLES = [
   { label: 'Admin', value: 'admin' },
@@ -8,11 +9,74 @@ export const USER_ROLES = [
 
 export type UserRole = (typeof USER_ROLES)[number]['value']
 
+const INDIA_STATE_OPTIONS = INDIA_STATES.map((state) => ({
+  label: state.name,
+  value: state.name,
+}))
+
+function buildBaseAddressFields(): Field[] {
+  return [
+    {
+      name: 'country',
+      label: 'Country / Region',
+      type: 'select',
+      defaultValue: INDIA_COUNTRY.code,
+      options: [{ label: INDIA_COUNTRY.name, value: INDIA_COUNTRY.code }],
+    },
+    {
+      name: 'state',
+      label: 'State / Union Territory',
+      type: 'select',
+      options: INDIA_STATE_OPTIONS,
+    },
+    {
+      name: 'city',
+      label: 'Town / City',
+      type: 'text',
+    },
+    {
+      name: 'address1',
+      label: 'Address Line 1',
+      type: 'text',
+    },
+    {
+      name: 'address2',
+      label: 'Address Line 2',
+      type: 'text',
+    },
+    {
+      name: 'postcode',
+      label: 'PIN Code',
+      type: 'text',
+    },
+  ]
+}
+
+function buildPersonCompanyFields(): Field[] {
+  return [
+    {
+      name: 'firstName',
+      label: 'First Name',
+      type: 'text',
+    },
+    {
+      name: 'lastName',
+      label: 'Last Name',
+      type: 'text',
+    },
+    {
+      name: 'company',
+      label: 'Company Name',
+      type: 'text',
+    },
+  ]
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
     useAsTitle: 'email',
-    defaultColumns: ['email', 'role', 'createdAt'],
+    defaultColumns: ['email', 'displayName', 'role', 'createdAt'],
   },
   auth: true,
   access: {
@@ -64,6 +128,22 @@ export const Users: CollectionConfig = {
   },
   fields: [
     {
+      name: 'displayName',
+      label: 'Display Name',
+      type: 'text',
+    },
+    {
+      name: 'avatar',
+      label: 'Avatar',
+      type: 'upload',
+      relationTo: 'media',
+    },
+    {
+      name: 'phone',
+      label: 'Phone Number',
+      type: 'text',
+    },
+    {
       name: 'role',
       type: 'select',
       required: true,
@@ -74,6 +154,61 @@ export const Users: CollectionConfig = {
       access: {
         update: ({ req: { user } }) => user?.role === 'admin',
       },
+    },
+    {
+      name: 'address',
+      label: 'Address',
+      type: 'group',
+      fields: buildBaseAddressFields(),
+    },
+    {
+      name: 'billing',
+      label: 'Billing Address',
+      type: 'group',
+      fields: [
+        ...buildPersonCompanyFields(),
+        ...buildBaseAddressFields(),
+        {
+          name: 'phone',
+          label: 'Billing Phone',
+          type: 'text',
+        },
+        {
+          name: 'email',
+          label: 'Billing Email',
+          type: 'email',
+        },
+        {
+          name: 'vatId',
+          label: 'GSTIN / Tax ID',
+          type: 'text',
+        },
+      ],
+    },
+    {
+      name: 'shipping',
+      label: 'Shipping Address',
+      type: 'group',
+      fields: [
+        {
+          name: 'sameAsBilling',
+          label: 'Same as Billing Address',
+          type: 'checkbox',
+          defaultValue: false,
+        },
+        ...buildPersonCompanyFields(),
+        ...buildBaseAddressFields(),
+        {
+          name: 'phone',
+          label: 'Shipping Phone',
+          type: 'text',
+        },
+        {
+          name: 'notes',
+          label: 'Delivery Notes',
+          type: 'textarea',
+        },
+      ],
     },
   ],
 }

@@ -44,6 +44,7 @@ import {
   type LandingBusiness,
   type LandingCategory,
 } from "@/config/landing"
+import { ALL_INDIA_CITIES } from "@/data/india-locations"
 import { cn } from "@/lib/utils"
 
 const categoryIcons: Record<LandingCategory["iconName"], React.ElementType> = {
@@ -57,7 +58,9 @@ const categoryIcons: Record<LandingCategory["iconName"], React.ElementType> = {
   Sparkles,
 }
 
-const CITY_OPTIONS = [
+const CITY_OPTIONS = ["All Cities", ...ALL_INDIA_CITIES] as const
+
+const FEATURED_CITY_PILLS = [
   "All Cities",
   "Sagar",
   "Bhopal",
@@ -376,7 +379,7 @@ export function DiscoveryExperience() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {CITY_OPTIONS.map((city) => (
+              {FEATURED_CITY_PILLS.map((city) => (
                 <button
                   key={city}
                   type="button"

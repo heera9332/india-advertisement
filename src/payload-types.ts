@@ -127,7 +127,163 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  displayName?: string | null;
+  avatar?: (number | null) | Media;
+  phone?: string | null;
   role: 'admin' | 'vendor' | 'customer';
+  address?: {
+    country?: 'IN' | null;
+    state?:
+      | (
+          | 'Andhra Pradesh'
+          | 'Arunachal Pradesh'
+          | 'Assam'
+          | 'Bihar'
+          | 'Chhattisgarh'
+          | 'Goa'
+          | 'Gujarat'
+          | 'Haryana'
+          | 'Himachal Pradesh'
+          | 'Jharkhand'
+          | 'Karnataka'
+          | 'Kerala'
+          | 'Madhya Pradesh'
+          | 'Maharashtra'
+          | 'Manipur'
+          | 'Meghalaya'
+          | 'Mizoram'
+          | 'Nagaland'
+          | 'Odisha'
+          | 'Punjab'
+          | 'Rajasthan'
+          | 'Sikkim'
+          | 'Tamil Nadu'
+          | 'Telangana'
+          | 'Tripura'
+          | 'Uttar Pradesh'
+          | 'Uttarakhand'
+          | 'West Bengal'
+          | 'Andaman and Nicobar Islands'
+          | 'Chandigarh'
+          | 'Dadra and Nagar Haveli and Daman and Diu'
+          | 'Delhi'
+          | 'Jammu and Kashmir'
+          | 'Ladakh'
+          | 'Lakshadweep'
+          | 'Puducherry'
+        )
+      | null;
+    city?: string | null;
+    address1?: string | null;
+    address2?: string | null;
+    postcode?: string | null;
+  };
+  billing?: {
+    firstName?: string | null;
+    lastName?: string | null;
+    company?: string | null;
+    country?: 'IN' | null;
+    state?:
+      | (
+          | 'Andhra Pradesh'
+          | 'Arunachal Pradesh'
+          | 'Assam'
+          | 'Bihar'
+          | 'Chhattisgarh'
+          | 'Goa'
+          | 'Gujarat'
+          | 'Haryana'
+          | 'Himachal Pradesh'
+          | 'Jharkhand'
+          | 'Karnataka'
+          | 'Kerala'
+          | 'Madhya Pradesh'
+          | 'Maharashtra'
+          | 'Manipur'
+          | 'Meghalaya'
+          | 'Mizoram'
+          | 'Nagaland'
+          | 'Odisha'
+          | 'Punjab'
+          | 'Rajasthan'
+          | 'Sikkim'
+          | 'Tamil Nadu'
+          | 'Telangana'
+          | 'Tripura'
+          | 'Uttar Pradesh'
+          | 'Uttarakhand'
+          | 'West Bengal'
+          | 'Andaman and Nicobar Islands'
+          | 'Chandigarh'
+          | 'Dadra and Nagar Haveli and Daman and Diu'
+          | 'Delhi'
+          | 'Jammu and Kashmir'
+          | 'Ladakh'
+          | 'Lakshadweep'
+          | 'Puducherry'
+        )
+      | null;
+    city?: string | null;
+    address1?: string | null;
+    address2?: string | null;
+    postcode?: string | null;
+    phone?: string | null;
+    email?: string | null;
+    vatId?: string | null;
+  };
+  shipping?: {
+    sameAsBilling?: boolean | null;
+    firstName?: string | null;
+    lastName?: string | null;
+    company?: string | null;
+    country?: 'IN' | null;
+    state?:
+      | (
+          | 'Andhra Pradesh'
+          | 'Arunachal Pradesh'
+          | 'Assam'
+          | 'Bihar'
+          | 'Chhattisgarh'
+          | 'Goa'
+          | 'Gujarat'
+          | 'Haryana'
+          | 'Himachal Pradesh'
+          | 'Jharkhand'
+          | 'Karnataka'
+          | 'Kerala'
+          | 'Madhya Pradesh'
+          | 'Maharashtra'
+          | 'Manipur'
+          | 'Meghalaya'
+          | 'Mizoram'
+          | 'Nagaland'
+          | 'Odisha'
+          | 'Punjab'
+          | 'Rajasthan'
+          | 'Sikkim'
+          | 'Tamil Nadu'
+          | 'Telangana'
+          | 'Tripura'
+          | 'Uttar Pradesh'
+          | 'Uttarakhand'
+          | 'West Bengal'
+          | 'Andaman and Nicobar Islands'
+          | 'Chandigarh'
+          | 'Dadra and Nagar Haveli and Daman and Diu'
+          | 'Delhi'
+          | 'Jammu and Kashmir'
+          | 'Ladakh'
+          | 'Lakshadweep'
+          | 'Puducherry'
+        )
+      | null;
+    city?: string | null;
+    address1?: string | null;
+    address2?: string | null;
+    postcode?: string | null;
+    phone?: string | null;
+    notes?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -246,7 +402,52 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  displayName?: T;
+  avatar?: T;
+  phone?: T;
   role?: T;
+  address?:
+    | T
+    | {
+        country?: T;
+        state?: T;
+        city?: T;
+        address1?: T;
+        address2?: T;
+        postcode?: T;
+      };
+  billing?:
+    | T
+    | {
+        firstName?: T;
+        lastName?: T;
+        company?: T;
+        country?: T;
+        state?: T;
+        city?: T;
+        address1?: T;
+        address2?: T;
+        postcode?: T;
+        phone?: T;
+        email?: T;
+        vatId?: T;
+      };
+  shipping?:
+    | T
+    | {
+        sameAsBilling?: T;
+        firstName?: T;
+        lastName?: T;
+        company?: T;
+        country?: T;
+        state?: T;
+        city?: T;
+        address1?: T;
+        address2?: T;
+        postcode?: T;
+        phone?: T;
+        notes?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   email?: T;

@@ -8,6 +8,7 @@ export interface CountryOption {
 export interface StateOption {
   code: string
   name: string
+  cities?: string[]
 }
 
 export interface BillingAddress {
@@ -41,6 +42,7 @@ export interface ShippingAddress {
 
 export interface UserProfileData {
   username: string
+  displayName?: string
   fullName: string
   email: string
   phone?: string

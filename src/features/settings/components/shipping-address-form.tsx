@@ -32,7 +32,7 @@ import {
   type ShippingAddressFormValues,
 } from "../schemas/address.schema"
 import type { BillingAddress, ShippingAddress } from "../types/address"
-import { COUNTRIES, getStatesForCountry } from "../data/countries"
+import { COUNTRIES, getCitiesForState, getStatesForCountry } from "../data/countries"
 import { formatAddress } from "../data/initial-addresses"
 
 interface ShippingAddressFormProps {
@@ -80,10 +80,14 @@ export function ShippingAddressForm({
 
   const sameAsBilling = watch("sameAsBilling")
   const selectedCountry = watch("country")
+  const selectedState = watch("state")
 
   const availableStates = React.useMemo(() => {
     return getStatesForCountry(selectedCountry)
   }, [selectedCountry])
+  const availableCities = React.useMemo(() => {
+    return getCitiesForState(selectedCountry, selectedState)
+  }, [selectedCountry, selectedState])
 
   const currentValues = watch()
 
@@ -297,8 +301,10 @@ export function ShippingAddressForm({
                     const newStates = getStatesForCountry(val)
                     if (newStates.length > 0) {
                       setValue("state", newStates[0].name)
+                      setValue("city", newStates[0].cities?.[0] ?? "")
                     } else {
                       setValue("state", "")
+                      setValue("city", "")
                     }
                   }
                 }}
@@ -369,13 +375,41 @@ export function ShippingAddressForm({
             <Label htmlFor="shipping_city" className="text-xs">
               {t("city")} <span className="text-destructive">*</span>
             </Label>
-            <Input
-              id="shipping_city"
-              {...register("city")}
-              className="text-xs"
-              placeholder="e.g. San Francisco"
-              aria-invalid={!!errors.city}
-            />
+            {availableCities.length > 0 ? (
+              <Controller
+                control={control}
+                name="city"
+                render={({ field }) => (
+                  <Select
+                    value={field.value}
+                    onValueChange={(val) => {
+                      if (typeof val === "string") {
+                        field.onChange(val)
+                      }
+                    }}
+                  >
+                    <SelectTrigger id="shipping_city" className="text-xs">
+                      <SelectValue placeholder="Select city" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {availableCities.map((cityName) => (
+                        <SelectItem key={cityName} value={cityName}>
+                          {cityName}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            ) : (
+              <Input
+                id="shipping_city"
+                {...register("city")}
+                className="text-xs"
+                placeholder="e.g. Bhopal"
+                aria-invalid={!!errors.city}
+              />
+            )}
             {errors.city && (
               <p className="text-[11px] text-destructive">
                 {errors.city.message}
@@ -398,6 +432,12 @@ export function ShippingAddressForm({
                     onValueChange={(val) => {
                       if (typeof val === "string") {
                         field.onChange(val)
+                        const nextCities = getCitiesForState(selectedCountry, val)
+                        if (nextCities.length > 0) {
+                          setValue("city", nextCities[0], { shouldDirty: true })
+                        } else {
+                          setValue("city", "", { shouldDirty: true })
+                        }
                       }
                     }}
                   >
@@ -439,7 +479,7 @@ export function ShippingAddressForm({
               id="shipping_postcode"
               {...register("postcode")}
               className="text-xs"
-              placeholder="e.g. 94107"
+              placeholder="e.g. 462011"
               aria-invalid={!!errors.postcode}
             />
             {errors.postcode && (

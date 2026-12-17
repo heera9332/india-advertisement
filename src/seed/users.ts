@@ -5,6 +5,7 @@ interface SeedUser {
   email: string
   password: string
   role: UserRole
+  displayName: string
 }
 
 const DEFAULT_SEED_USERS: SeedUser[] = [
@@ -12,16 +13,19 @@ const DEFAULT_SEED_USERS: SeedUser[] = [
     email: 'admin@gmail.com',
     password: 'admin',
     role: 'admin',
+    displayName: 'Admin User',
   },
   {
     email: 'vendor@gmail.com',
     password: 'vendor',
     role: 'vendor',
+    displayName: 'Vendor User',
   },
   {
     email: 'customer@gmail.com',
     password: 'customer',
     role: 'customer',
+    displayName: 'Customer User',
   },
 ]
 
@@ -64,6 +68,13 @@ export async function seedUsers(payload: Payload): Promise<void> {
         email: seedUser.email,
         password: seedUser.password,
         role: seedUser.role,
+        displayName: seedUser.displayName,
+        address: {
+          country: 'IN',
+          state: 'Madhya Pradesh',
+          city: 'Sagar',
+          postcode: '470001',
+        },
       },
       context: {
         allowSeedRole: true,
