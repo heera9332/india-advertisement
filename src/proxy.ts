@@ -20,7 +20,7 @@ export const config = {
     "/(en|hi)/:path*",
 
     // Enable redirects that add missing locales
-    // (e.g. `/dashboard` -> `/en/dashboard`)
-    "/((?!api|_next|_vercel|.*\\..*).*)",
+    // (e.g. `/dashboard` -> `/en/dashboard`), excluding Payload `/admin` & `/api`
+    "/((?!api|admin|_next|_vercel|.*\\..*).*)",
   ],
 };
