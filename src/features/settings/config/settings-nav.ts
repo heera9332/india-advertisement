@@ -2,9 +2,7 @@ import {
   UserCog,
   Wrench,
   ShieldCheck,
-  Palette,
   Bell,
-  Monitor,
   BookOpen,
   Receipt,
   Truck,
@@ -76,30 +74,12 @@ export const settingsNavItems: SidebarNavItem[] = [
     icon: CreditCard,
   },
   {
-    title: "Appearance",
-    titleKey: "sidebar.appearance",
-    description: "Themes, fonts, dark mode, and interface styling",
-    descriptionKey: "appearance.description",
-    href: "/dashboard/settings/appearance",
-    icon: Palette,
-    badge: "Live",
-    badgeVariant: "secondary",
-  },
-  {
     title: "Notifications",
     titleKey: "sidebar.notifications",
     description: "Email updates, activity alerts, and marketing digests",
     descriptionKey: "notifications.description",
     href: "/dashboard/settings/notifications",
     icon: Bell,
-  },
-  {
-    title: "Display",
-    titleKey: "sidebar.display",
-    description: "Sidebar item visibility and screen display preferences",
-    descriptionKey: "display.description",
-    href: "/dashboard/settings/display",
-    icon: Monitor,
   },
 ]
 
@@ -125,6 +105,6 @@ export const settingsNavGroups: SidebarNavGroup[] = [
   {
     title: "Preferences",
     titleKey: "groups.preferences",
-    items: [settingsNavItems[7], settingsNavItems[8], settingsNavItems[9]],
+    items: [settingsNavItems[7]],
   },
 ]

@@ -7,7 +7,7 @@
     "createdAt": "2026-10-03T16:32:00Z",
     "read": false,
     "type": "order",
-    "link": "/dashboard/ecommerce/orders",
+    "link": "/dashboard/reports",
     "priority": "medium"
   },
   {
@@ -29,7 +29,7 @@
     "createdAt": "2026-10-03T14:42:00Z",
     "read": false,
     "type": "user",
-    "link": "/dashboard/users",
+    "link": "/dashboard/settings/profile",
     "priority": "low"
   },
   {
@@ -40,7 +40,7 @@
     "createdAt": "2026-10-03T13:42:00Z",
     "read": false,
     "type": "cms",
-    "link": "/dashboard/cms/posts",
+    "link": "/dashboard",
     "priority": "low"
   },
   {
@@ -51,7 +51,7 @@
     "createdAt": "2026-10-03T11:42:00Z",
     "read": true,
     "type": "task",
-    "link": "/dashboard/tasks",
+    "link": "/dashboard",
     "priority": "medium"
   },
   {

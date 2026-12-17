@@ -7,7 +7,6 @@ import { siteConfig } from "@/config/site"
 import { marketingNav } from "@/config/navigation"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { ThemeCustomizer } from "@/components/theme-customizer"
 import { LocaleSwitcher } from "@/components/locale-switcher"
 import { GithubIcon } from "@/components/icons"
 import { AppSheet } from "@/components/app-sheet"
@@ -48,7 +47,6 @@ export function Navbar() {
 
         {/* Right CTA Actions (Desktop) */}
         <div className="hidden md:flex items-center gap-2">
-          <ThemeCustomizer />
           <ThemeToggle />
 
           <a
@@ -73,7 +71,6 @@ export function Navbar() {
         {/* Mobile Navigation */}
         <div className="flex items-center gap-1 sm:gap-2 shrink-0 md:hidden">
           <LocaleSwitcher />
-          <ThemeCustomizer />
           <ThemeToggle />
 
           <AppSheet
