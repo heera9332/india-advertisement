@@ -1,0 +1,40 @@
+{
+  "unauthorized": {
+    "code": "401",
+    "title": "Unauthorized Access",
+    "description": "Please log in with the appropriate administrative credentials to access this resource.",
+    "action": "Back to Dashboard"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Access Forbidden",
+    "description": "You do not have sufficient permissions to view this protected view. Contact your team admin.",
+    "action": "Back to Dashboard"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "description": "The route or resource you were looking for doesn't exist or has been migrated.",
+    "action": "Back to Dashboard"
+  },
+  "serverError": {
+    "code": "500",
+    "title": "Internal Server Error",
+    "description": "Something went wrong on our servers. Our telemetry engineers have been notified.",
+    "action": "Back to Dashboard"
+  },
+  "maintenance": {
+    "code": "503",
+    "title": "System Under Maintenance",
+    "description": "We are performing scheduled maintenance upgrades. Services will be restored shortly.",
+    "action": "Back to Dashboard"
+  },
+  "actions": {
+    "goBack": "Go Back",
+    "backToHome": "Back to Home",
+    "backToDashboard": "Back to Dashboard",
+    "tryAgain": "Try Again",
+    "refresh": "Refresh",
+    "contactSupport": "Contact Support"
+  }
+}

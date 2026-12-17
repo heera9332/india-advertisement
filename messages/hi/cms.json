@@ -1,0 +1,236 @@
+{
+  "posts": {
+    "title": "पोस्ट",
+    "description": "ब्लॉग लेख, घोषणाएं और समृद्ध मीडिया प्रकाशन प्रबंधित करें।",
+    "newPost": "नई पोस्ट",
+    "searchPlaceholder": "शीर्षक, अंश या लेखक द्वारा पोस्ट खोजें...",
+    "fields": {
+      "title": "शीर्षक",
+      "author": "लेखक",
+      "category": "श्रेणी",
+      "status": "स्थिति",
+      "excerpt": "अंश (Excerpt)",
+      "publishedAt": "प्रकाशित तिथि",
+      "actions": "क्रियाएं"
+    },
+    "statuses": {
+      "published": "प्रकाशित",
+      "draft": "ड्राफ्ट",
+      "archived": "संग्रहीत"
+    },
+    "actions": {
+      "view": "देखें",
+      "edit": "संपादित करें",
+      "quickEdit": "त्वरित संपादन",
+      "fullEdit": "पूर्ण संपादन",
+      "copyId": "आईडी कॉपी करें",
+      "delete": "हटाएं"
+    },
+    "dialog": {
+      "quickEditTitle": "त्वरित संपादन पोस्ट",
+      "quickEditDescription": "शीर्षक, सामग्री और स्थिति को त्वरित रूप से अपडेट करें।",
+      "createTitle": "नई पोस्ट बनाएं",
+      "createDescription": "शीर्षक, सामग्री और स्थिति के साथ एक नया लेख बनाएं।",
+      "titlePlaceholder": "पोस्ट का शीर्षक दर्ज करें...",
+      "excerptPlaceholder": "संक्षिप्त सारांश या अंश लिखें...",
+      "contentPlaceholder": "अपनी पोस्ट सामग्री यहाँ लिखें...",
+      "openFullEdit": "पूर्ण संपादक में खोलें",
+      "save": "परिवर्तन सहेजें",
+      "create": "पोस्ट बनाएं"
+    },
+    "editor": {
+      "editTitle": "पोस्ट संपादित करें",
+      "createTitle": "पोस्ट बनाएं",
+      "backToPosts": "पोस्ट सूची पर वापस जाएं",
+      "mainColumnTitle": "मुख्य सामग्री",
+      "titleLabel": "पोस्ट शीर्षक",
+      "titlePlaceholder": "आकर्षक शीर्षक लिखें...",
+      "excerptLabel": "अंश (Excerpt)",
+      "excerptPlaceholder": "पूर्ण लेख से पहले एक संक्षिप्त सारांश या अंश लिखें...",
+      "contentLabel": "लेख सामग्री",
+      "contentPlaceholder": "अपनी कहानी लिखना शुरू करें...",
+      "sidebarTitle": "प्रकाशन सेटिंग्स",
+      "slugLabel": "यूआरएल स्लग",
+      "slugPlaceholder": "post-slug",
+      "statusLabel": "स्थिति",
+      "authorLabel": "लेखक",
+      "categoryLabel": "श्रेणी",
+      "featuredImageLabel": "विशेष रुप से प्रदर्शित छवि",
+      "featuredImageDesc": "मीडिया चयनकर्ता का उपयोग करके मुख्य छवि चुनें",
+      "seoTitle": "सर्च इंजन ऑप्टिमाइज़ेशन (SEO)",
+      "metaTitleLabel": "मेटा शीर्षक",
+      "metaTitlePlaceholder": "SEO शीर्षक (50-60 अक्षर)",
+      "metaDescLabel": "मेटा विवरण",
+      "metaDescPlaceholder": "सर्च इंजन स्निपेट के लिए संक्षिप्त विवरण...",
+      "serpPreview": "सर्च परिणाम पूर्वावलोकन",
+      "savePost": "परिवर्तन सहेजें",
+      "publishPost": "प्रकाशित करें",
+      "preview": "पूर्वावलोकन",
+      "wordCount": "शब्द",
+      "readingTime": "पढ़ने का समय",
+      "postSavedSuccess": "पोस्ट सफलतापूर्वक अपडेट की गई",
+      "postCreatedSuccess": "पोस्ट सफलतापूर्वक बनाई गई",
+      "postDeletedSuccess": "पोस्ट सफलतापूर्वक हटा दी गई"
+    },
+    "empty": "कोई पोस्ट नहीं मिली",
+    "emptyDesc": "अपना पहला ब्लॉग या समाचार प्रकाशन बनाकर शुरुआत करें।"
+  },
+  "pages": {
+    "title": "पेज (Pages)",
+    "description": "स्थैतिक पृष्ठ, लैंडिंग पृष्ठ और पदानुक्रमित साइट सामग्री प्रबंधित करें।",
+    "newPage": "नया पेज जोड़ें",
+    "searchPlaceholder": "शीर्षक, स्लग या सामग्री द्वारा पेज खोजें...",
+    "fields": {
+      "title": "शीर्षक",
+      "author": "लेखक",
+      "template": "टेम्प्लेट",
+      "parent": "पैरेंट पेज",
+      "order": "क्रम (Order)",
+      "status": "स्थिति",
+      "publishedAt": "दिनांक",
+      "views": "व्यूज",
+      "actions": "कार्रवाइयां"
+    },
+    "statuses": {
+      "published": "प्रकाशित (Published)",
+      "draft": "ड्राफ्ट (Draft)",
+      "private": "निजी (Private)",
+      "archived": "संग्रहीत (Archived)"
+    },
+    "templates": {
+      "default": "डिफ़ॉल्ट टेम्प्लेट",
+      "full_width": "पूर्ण चौड़ाई (Full Width)",
+      "landing": "लैंडिंग पेज",
+      "contact": "संपर्क पेज",
+      "sidebar_left": "साइडबार बायां",
+      "sidebar_right": "साइडबार दायां"
+    },
+    "actions": {
+      "view": "देखें",
+      "edit": "संपादित करें",
+      "quickEdit": "त्वरित संपादन",
+      "fullEdit": "पूर्ण संपादक",
+      "copyId": "आईडी कॉपी करें",
+      "duplicate": "डुप्लिकेट",
+      "delete": "हटाएं"
+    },
+    "dialog": {
+      "quickEditTitle": "पेज का त्वरित संपादन",
+      "quickEditDescription": "सूची छोड़े बिना पेज की विशेषताएं, टेम्प्लेट और प्रकाशन स्थिति अपडेट करें।",
+      "createTitle": "नया पेज बनाएं",
+      "createDescription": "शीर्षक, पदानुक्रम और सामग्री के साथ एक नया पेज बनाएं।",
+      "titlePlaceholder": "पेज का शीर्षक दर्ज करें...",
+      "slugPlaceholder": "उदा. about-us",
+      "excerptPlaceholder": "संक्षिप्त सारांश लिखें...",
+      "contentPlaceholder": "पेज सामग्री लिखें...",
+      "openFullEdit": "पूर्ण संपादक में खोलें",
+      "save": "परिवर्तन सहेजें",
+      "create": "पेज बनाएं"
+    },
+    "editor": {
+      "editTitle": "पेज संपादित करें",
+      "createTitle": "नया पेज बनाएं",
+      "backToPages": "पेजों पर वापस जाएं",
+      "mainColumnTitle": "पेज सामग्री",
+      "titleLabel": "पेज का शीर्षक",
+      "titlePlaceholder": "पेज का शीर्षक दर्ज करें...",
+      "excerptLabel": "अंश / सारांश",
+      "excerptPlaceholder": "एक संक्षिप्त सारांश लिखें...",
+      "contentLabel": "पेज की सामग्री",
+      "contentPlaceholder": "रिच टेक्स्ट, ब्लॉक्स और मीडिया के साथ अपना पेज डिज़ाइन करें...",
+      "sidebarTitle": "पेज सेटिंग्स",
+      "attributesTitle": "पेज विशेषताएं (Page Attributes)",
+      "templateLabel": "टेम्प्लेट",
+      "parentLabel": "पैरेंट पेज",
+      "noParent": "(कोई पैरेंट नहीं)",
+      "orderLabel": "क्रम (Menu Order)",
+      "orderDesc": "नेविगेशन सूची में क्रम निर्धारित करता है",
+      "slugLabel": "URL स्लग",
+      "slugPlaceholder": "page-slug",
+      "statusLabel": "स्थिति",
+      "authorLabel": "लेखक",
+      "featuredImageLabel": "विशेष छवि (Featured Image)",
+      "featuredImageDesc": "हेडर बैनर या हीरो छवि चुनें",
+      "seoTitle": "खोज इंजन अनुकूलन (SEO)",
+      "metaTitleLabel": "मेटा शीर्षक",
+      "metaTitlePlaceholder": "SEO शीर्षक (50-60 वर्ण)",
+      "metaDescLabel": "मेटा विवरण",
+      "metaDescPlaceholder": "सर्च इंजन स्निपेट के लिए संक्षिप्त सारांश...",
+      "serpPreview": "सर्च इंजन परिणाम पूर्वावलोकन",
+      "savePage": "परिवर्तन सहेजें",
+      "publishPage": "पेज प्रकाशित करें",
+      "preview": "पेज पूर्वावलोकन",
+      "wordCount": "शब्द",
+      "readingTime": "पढ़ने का समय",
+      "pageSavedSuccess": "पेज सफलतापूर्वक अपडेट किया गया",
+      "pageCreatedSuccess": "पेज सफलतापूर्वक बनाया गया",
+      "pageDeletedSuccess": "पेज हटा दिया गया"
+    },
+    "empty": "कोई पेज नहीं मिला",
+    "emptyDesc": "अपना पहला स्थैतिक या लैंडिंग पेज बनाकर शुरुआत करें।"
+  },
+  "categories": {
+    "title": "श्रेणियां",
+    "description": "अपने लेखों और सामग्री वर्गीकरण को संरचित विषयों में व्यवस्थित करें।",
+    "newCategory": "नई श्रेणी",
+    "searchPlaceholder": "श्रेणियां खोजें...",
+    "fields": {
+      "name": "नाम",
+      "slug": "स्लग",
+      "postCount": "पोस्ट संख्या",
+      "description": "विवरण",
+      "actions": "क्रियाएं"
+    },
+    "actions": {
+      "view": "देखें",
+      "edit": "संपादित करें",
+      "delete": "हटाएं"
+    },
+    "dialog": {
+      "createTitle": "नई श्रेणी बनाएं",
+      "createDescription": "अपने लेखों को व्यवस्थित करने के लिए एक नई सामग्री श्रेणी जोड़ें।",
+      "namePlaceholder": "उदा., इंजीनियरिंग, डिज़ाइन, ट्यूटोरियल",
+      "slugPlaceholder": "उदा., engineering",
+      "descPlaceholder": "इस श्रेणी के विषय का वर्णन करें...",
+      "create": "श्रेणी बनाएं"
+    },
+    "sheet": {
+      "title": "श्रेणी विवरण",
+      "description": "इस श्रेणी के लिए विवरण और सामग्री मेट्रिक्स देखें।",
+      "postsCount": "संबंधित पोस्ट"
+    },
+    "empty": "कोई श्रेणी नहीं मिली",
+    "emptyDesc": "अपने प्रकाशित लेखों को वर्गीकृत करने के लिए विषय श्रेणियां बनाएं।"
+  },
+  "tags": {
+    "title": "टैग",
+    "description": "खोज और लेख खोज को अनुकूलित करने के लिए सूक्ष्म कीवर्ड और लेबल।",
+    "newTag": "नया टैग",
+    "searchPlaceholder": "टैग खोजें...",
+    "fields": {
+      "name": "टैग नाम",
+      "slug": "स्लग",
+      "count": "टैग की गई पोस्ट",
+      "actions": "क्रियाएं"
+    },
+    "actions": {
+      "view": "देखें",
+      "edit": "संपादित करें",
+      "delete": "हटाएं"
+    },
+    "dialog": {
+      "createTitle": "नया टैग बनाएं",
+      "createDescription": "लेख वर्गीकरण के लिए एक नया कीवर्ड टैग जोड़ें।",
+      "namePlaceholder": "उदा., React, TypeScript, Performance",
+      "slugPlaceholder": "उदा., react",
+      "create": "टैग बनाएं"
+    },
+    "sheet": {
+      "title": "टैग विवरण",
+      "description": "इस टैग के लिए विवरण और उपयोग आँकड़े देखें।",
+      "taggedCount": "टैग की गई पोस्ट"
+    },
+    "empty": "कोई टैग नहीं मिला",
+    "emptyDesc": "पाठकों को संबंधित कहानियां और गाइड खोजने में सहायता करने के लिए टैग जोड़ें।"
+  }
+}

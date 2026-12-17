@@ -1,0 +1,299 @@
+{
+  "tasks": [
+    {
+      "id": "TASK-104",
+      "title": "Build responsive Kanban board with drag-and-drop workflow",
+      "status": "todo",
+      "label": "feature",
+      "priority": "high",
+      "projectId": "PRJ-1001",
+      "project": "PRJ-1001",
+      "assignedTo": "usr-01",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-22",
+      "tags": ["Frontend", "UI/UX", "Kanban"],
+      "commentsCount": 3,
+      "attachmentsCount": 2,
+      "order": 1,
+      "subtasks": [
+        { "id": "st-1", "title": "Design column layout & drop targets", "completed": true },
+        { "id": "st-2", "title": "Implement HTML5 drag & drop handlers", "completed": true },
+        { "id": "st-3", "title": "Add WIP limits and column config", "completed": false },
+        { "id": "st-4", "title": "Create quick edit slide-over drawer", "completed": false }
+      ],
+      "comments": [
+        {
+          "id": "c-1",
+          "authorName": "Heera Singh",
+          "content": "Make sure drag & drop works smoothly with keyboard and touch devices too.",
+          "createdAt": "2026-10-18T10:30:00Z"
+        },
+        {
+          "id": "c-2",
+          "authorName": "Sarah Jenkins",
+          "content": "Added the design mockups in attachments.",
+          "createdAt": "2026-10-19T09:15:00Z"
+        }
+      ],
+      "activity": [
+        { "id": "a-1", "action": "created", "userName": "Sarah Jenkins", "timestamp": "2026-10-18T08:00:00Z" },
+        { "id": "a-2", "action": "assigned", "userName": "Sarah Jenkins", "timestamp": "2026-10-18T08:05:00Z", "details": "Assigned to Alex Rivera" }
+      ],
+      "content": "<p>Implement full Kanban board layout with column management, WIP limits, quick inline editing, and smooth drag-and-drop task status transitions.</p>"
+    },
+    {
+      "id": "TASK-105",
+      "title": "Create API endpoints for real-time task sync and collaboration",
+      "status": "todo",
+      "label": "feature",
+      "priority": "medium",
+      "projectId": "PRJ-1001",
+      "project": "PRJ-1001",
+      "assignedTo": "usr-02",
+      "reportedTo": "usr-01",
+      "dueDate": "2026-10-25",
+      "tags": ["Backend", "API", "WebSockets"],
+      "commentsCount": 1,
+      "attachmentsCount": 1,
+      "order": 2,
+      "subtasks": [
+        { "id": "st-5", "title": "Define REST schema for task reordering", "completed": true },
+        { "id": "st-6", "title": "Implement conflict resolution logic", "completed": false }
+      ],
+      "content": "<p>Create high-performance API endpoints to broadcast task status changes and comments across connected browser clients.</p>"
+    },
+    {
+      "id": "TASK-106",
+      "title": "Integrate authentication and role-based access gates on tasks",
+      "status": "in progress",
+      "label": "feature",
+      "priority": "medium",
+      "projectId": "PRJ-1005",
+      "project": "PRJ-1005",
+      "assignedTo": "usr-03",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-19",
+      "tags": ["Security", "Auth", "RBAC"],
+      "commentsCount": 4,
+      "attachmentsCount": 0,
+      "order": 1,
+      "subtasks": [
+        { "id": "st-7", "title": "Check tasks:create permission on new buttons", "completed": true },
+        { "id": "st-8", "title": "Check tasks:update permission on drag handle", "completed": true },
+        { "id": "st-9", "title": "Check tasks:delete permission on modal", "completed": true }
+      ],
+      "comments": [
+        {
+          "id": "c-3",
+          "authorName": "Michael Scott",
+          "content": "Viewer role should have read-only permissions without drag triggers.",
+          "createdAt": "2026-10-19T07:45:00Z"
+        }
+      ],
+      "content": "<p>Ensure role-based permissions strictly control who can edit, assign, drag, or delete tasks.</p>"
+    },
+    {
+      "id": "TASK-107",
+      "title": "Setup project repo, Turbopack configs, and CI/CD pipeline",
+      "status": "done",
+      "label": "feature",
+      "priority": "low",
+      "projectId": "PRJ-1002",
+      "project": "PRJ-1002",
+      "assignedTo": "usr-04",
+      "reportedTo": "usr-01",
+      "dueDate": "2026-10-10",
+      "tags": ["DevOps", "Infrastructure"],
+      "commentsCount": 2,
+      "attachmentsCount": 3,
+      "order": 1,
+      "subtasks": [
+        { "id": "st-10", "title": "Setup Next.js with Turbopack", "completed": true },
+        { "id": "st-11", "title": "Configure ESLint & TypeScript strict mode", "completed": true },
+        { "id": "st-12", "title": "Configure GitHub actions CI build", "completed": true }
+      ],
+      "content": "<p>Completed initial repository setup with Turbopack, Tailwind CSS v4, and automated unit testing workflows.</p>"
+    },
+    {
+      "id": "TASK-8782",
+      "title": "Quantify the open-source SSD pixel compression protocol",
+      "status": "in progress",
+      "label": "documentation",
+      "priority": "medium",
+      "projectId": "PRJ-1001",
+      "project": "PRJ-1001",
+      "assignedTo": "usr-01",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-24",
+      "tags": ["Docs", "Performance"],
+      "commentsCount": 2,
+      "attachmentsCount": 1,
+      "order": 2,
+      "subtasks": [
+        { "id": "st-13", "title": "Update system architecture diagram", "completed": true },
+        { "id": "st-14", "title": "Add developer API references", "completed": false },
+        { "id": "st-15", "title": "Verify compression algorithms under stress", "completed": false }
+      ],
+      "content": "<p>We need to document the <strong>SSD pixel quantification protocol</strong> thoroughly. Ensure all open-source edge cases and benchmarks are accounted for.</p>"
+    },
+    {
+      "id": "TASK-7839",
+      "title": "Critical fix: Neural TCP card packet drops during peak throughput",
+      "status": "todo",
+      "label": "bug",
+      "priority": "urgent",
+      "projectId": "PRJ-1005",
+      "project": "PRJ-1005",
+      "assignedTo": "usr-03",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-16",
+      "tags": ["Bug", "High Priority", "Network"],
+      "commentsCount": 5,
+      "attachmentsCount": 2,
+      "order": 3,
+      "subtasks": [
+        { "id": "st-16", "title": "Initialize high-throughput pipeline benchmark", "completed": true },
+        { "id": "st-17", "title": "Simulate heavy load spike", "completed": true },
+        { "id": "st-18", "title": "Patch buffer overflow in socket queue", "completed": false }
+      ],
+      "content": "<p>Critical defect reported where neural TCP card packets drop unexpectedly during peak bandwidth transfers.</p>"
+    },
+    {
+      "id": "TASK-7878",
+      "title": "Calculate EXE data feed to index multi-byte pixel cache",
+      "status": "backlog",
+      "label": "documentation",
+      "priority": "low",
+      "projectId": "PRJ-1001",
+      "project": "PRJ-1001",
+      "assignedTo": "usr-02",
+      "reportedTo": "usr-01",
+      "dueDate": "2026-11-05",
+      "tags": ["Research", "Cache"],
+      "commentsCount": 1,
+      "attachmentsCount": 0,
+      "order": 1,
+      "content": "<p>Calculate the EXE data feed indexing. This should stabilize multi-byte pixel rendering across all connected nodes.</p>"
+    },
+    {
+      "id": "TASK-5562",
+      "title": "SAS interface failover routing and PNG bandwidth recovery",
+      "status": "backlog",
+      "label": "feature",
+      "priority": "medium",
+      "projectId": "PRJ-1006",
+      "project": "PRJ-1006",
+      "assignedTo": "usr-04",
+      "reportedTo": "usr-02",
+      "dueDate": "2026-11-12",
+      "tags": ["Infrastructure", "Storage"],
+      "commentsCount": 0,
+      "attachmentsCount": 0,
+      "order": 2,
+      "content": "<p>Implement fallback routing for SAS interfaces when primary channels face bandwidth exhaustion.</p>"
+    },
+    {
+      "id": "TASK-2021",
+      "title": "Review security audit report and address OWASP Top 10 items",
+      "status": "in review",
+      "label": "bug",
+      "priority": "high",
+      "projectId": "PRJ-1005",
+      "project": "PRJ-1005",
+      "assignedTo": "usr-05",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-20",
+      "tags": ["Security", "Audit", "Compliance"],
+      "commentsCount": 4,
+      "attachmentsCount": 3,
+      "order": 1,
+      "subtasks": [
+        { "id": "st-19", "title": "Sanitize user inputs in CMS search", "completed": true },
+        { "id": "st-20", "title": "Validate JWT expiry edge cases", "completed": true },
+        { "id": "st-21", "title": "Final peer sign-off from SecOps", "completed": false }
+      ],
+      "comments": [
+        {
+          "id": "c-4",
+          "authorName": "Elena Rostova",
+          "content": "All automated scans passed. Waiting for final SecOps verification.",
+          "createdAt": "2026-10-19T11:00:00Z"
+        }
+      ],
+      "content": "<p>Audit report completed. Fixes have been staged in PR #342 and are pending code review.</p>"
+    },
+    {
+      "id": "TASK-2022",
+      "title": "Design dark mode color tokens & theme customization preview",
+      "status": "in review",
+      "label": "feature",
+      "priority": "medium",
+      "projectId": "PRJ-1003",
+      "project": "PRJ-1003",
+      "assignedTo": "usr-06",
+      "reportedTo": "usr-01",
+      "dueDate": "2026-10-21",
+      "tags": ["Design System", "Theme", "Tailwind"],
+      "commentsCount": 3,
+      "attachmentsCount": 4,
+      "order": 2,
+      "subtasks": [
+        { "id": "st-22", "title": "Audit WCAG AA contrast ratios in dark mode", "completed": true },
+        { "id": "st-23", "title": "Create color token mapping table", "completed": true },
+        { "id": "st-24", "title": "Design team review", "completed": false }
+      ],
+      "content": "<p>Color palette tokens refreshed with refined dark theme contrast. Ready for UX team review.</p>"
+    },
+    {
+      "id": "TASK-1280",
+      "title": "Digital TLS panel transmission and haptic feedback sync",
+      "status": "done",
+      "label": "bug",
+      "priority": "high",
+      "projectId": "PRJ-1002",
+      "project": "PRJ-1002",
+      "assignedTo": "usr-01",
+      "reportedTo": "usr-03",
+      "dueDate": "2026-10-14",
+      "tags": ["Hardware", "TLS"],
+      "commentsCount": 2,
+      "attachmentsCount": 1,
+      "order": 2,
+      "content": "<p>Successfully fixed latency bottlenecks between the TLS controller and the haptic feedback engine.</p>"
+    },
+    {
+      "id": "TASK-7262",
+      "title": "UTF-8 neural bandwidth sanitizer and character encoding verification",
+      "status": "done",
+      "label": "feature",
+      "priority": "high",
+      "projectId": "PRJ-1001",
+      "project": "PRJ-1001",
+      "assignedTo": "usr-02",
+      "reportedTo": "usr-00",
+      "dueDate": "2026-10-15",
+      "tags": ["Encoding", "Data Pipeline"],
+      "commentsCount": 1,
+      "attachmentsCount": 0,
+      "order": 3,
+      "content": "<p>Completed neural bandwidth parser and integrated Unicode UTF-8 character sanitizer.</p>"
+    },
+    {
+      "id": "TASK-8686",
+      "title": "Parse wireless SSL protocol for deprecated API panel",
+      "status": "canceled",
+      "label": "feature",
+      "priority": "low",
+      "projectId": "PRJ-1005",
+      "project": "PRJ-1005",
+      "assignedTo": "usr-05",
+      "reportedTo": "usr-01",
+      "dueDate": "2026-10-01",
+      "tags": ["Deprecated", "Network"],
+      "commentsCount": 1,
+      "attachmentsCount": 0,
+      "order": 1,
+      "content": "<p>Feature canceled due to deprecation of legacy wireless SSL driver protocol.</p>"
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "overview": {
+    "title": "E-Commerce",
+    "description": "Store performance, real-time sales overview, and quick catalog navigation.",
+    "metrics": {
+      "totalRevenue": "Total Revenue",
+      "totalOrders": "Total Orders",
+      "activeCustomers": "Active Customers",
+      "productsInStock": "Products in Stock",
+      "averageOrderValue": "Average Order Value",
+      "conversionRate": "Conversion Rate"
+    },
+    "recentOrders": "Recent Orders",
+    "viewAll": "View all",
+    "quickLinks": "Quick Navigation"
+  },
+  "products": {
+    "title": "Products",
+    "description": "Manage catalog products, pricing, inventory stock levels, and media.",
+    "newProduct": "Add Product",
+    "searchPlaceholder": "Search products by name, SKU or brand...",
+    "fields": {
+      "name": "Product Name",
+      "sku": "SKU",
+      "price": "Price",
+      "compareAtPrice": "Compare At Price",
+      "costPrice": "Cost Price",
+      "stock": "Stock",
+      "category": "Category",
+      "brand": "Brand",
+      "status": "Status",
+      "rating": "Rating",
+      "image": "Product Image",
+      "shortDescription": "Short Description",
+      "description": "Description",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "published": "Published",
+      "draft": "Draft",
+      "out_of_stock": "Out of Stock",
+      "archived": "Archived"
+    },
+    "actions": {
+      "view": "View Details",
+      "edit": "Edit",
+      "quickEdit": "Quick Edit",
+      "fullEdit": "Edit Product",
+      "delete": "Delete"
+    },
+    "dialog": {
+      "createTitle": "Add New Product",
+      "createDescription": "Add a new product with pricing, SKU, stock quantity, and media.",
+      "quickEditTitle": "Quick Edit Product",
+      "quickEditDescription": "Quickly adjust product information, pricing, stock, and status.",
+      "editTitle": "Edit Product",
+      "editDescription": "Update product details, pricing, and inventory.",
+      "openFullEdit": "Open in Full Editor",
+      "save": "Save Changes",
+      "create": "Add Product",
+      "deleteConfirm": "Are you sure you want to delete this product? This action cannot be undone."
+    },
+    "editor": {
+      "editTitle": "Edit Product",
+      "createTitle": "Add Product",
+      "backToProducts": "Back to Products",
+      "nameLabel": "Product Name",
+      "namePlaceholder": "e.g. Wireless Noise-Canceling Headphones",
+      "shortDescriptionLabel": "Short Description",
+      "shortDescriptionPlaceholder": "Brief summary highlighting key product features and benefits...",
+      "descriptionLabel": "Product Description",
+      "descriptionPlaceholder": "Write comprehensive specifications, features, and details...",
+      "pricingInventoryTitle": "Pricing & Inventory",
+      "pricingDesc": "Manage customer pricing, internal costs, and stock levels.",
+      "priceLabel": "Price ($)",
+      "compareAtPriceLabel": "Compare At Price ($)",
+      "costPriceLabel": "Cost Price ($)",
+      "skuLabel": "SKU",
+      "stockLabel": "Stock Quantity",
+      "lowStockThresholdLabel": "Low Stock Threshold",
+      "sidebarTitle": "Publish & Organization",
+      "statusLabel": "Status",
+      "slugLabel": "URL Slug",
+      "slugPlaceholder": "product-slug",
+      "categoryLabel": "Category",
+      "brandLabel": "Brand",
+      "mediaTitle": "Product Media",
+      "mediaDesc": "Choose primary image for product catalog and storefront",
+      "seoTitle": "Search Engine Optimization",
+      "metaTitleLabel": "Meta Title",
+      "metaTitlePlaceholder": "SEO title for search engines (50-60 chars)",
+      "metaDescLabel": "Meta Description",
+      "metaDescPlaceholder": "Brief summary snippet for Google search results...",
+      "serpPreview": "Search Result Preview",
+      "saveProduct": "Save Changes",
+      "publishProduct": "Publish Product",
+      "preview": "Live Store Preview",
+      "wordCount": "Words",
+      "readingTime": "Reading time",
+      "productSavedSuccess": "Product updated successfully",
+      "productCreatedSuccess": "Product created successfully",
+      "productDeletedSuccess": "Product deleted successfully"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "description": "Organize your merchandise into browsable catalog categories.",
+    "newCategory": "Add Category",
+    "searchPlaceholder": "Search categories...",
+    "fields": {
+      "name": "Category Name",
+      "slug": "Slug",
+      "description": "Description",
+      "image": "Category Image",
+      "productCount": "Products",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "dialog": {
+      "createTitle": "Add New Category",
+      "createDescription": "Create a category to group related products.",
+      "editTitle": "Edit Category",
+      "editDescription": "Update category name, description, and thumbnail.",
+      "deleteConfirm": "Are you sure you want to delete this category?"
+    }
+  },
+  "brands": {
+    "title": "Brands",
+    "description": "Manage vendor brands, manufacturer logos, and official websites.",
+    "newBrand": "Add Brand",
+    "searchPlaceholder": "Search brands...",
+    "fields": {
+      "name": "Brand Name",
+      "slug": "Slug",
+      "logo": "Brand Logo",
+      "website": "Official Website",
+      "description": "Description",
+      "productCount": "Products",
+      "featured": "Featured",
+      "actions": "Actions"
+    },
+    "dialog": {
+      "createTitle": "Add New Brand",
+      "createDescription": "Create a brand partner or product manufacturer.",
+      "editTitle": "Edit Brand",
+      "editDescription": "Update brand details, website, and logo.",
+      "deleteConfirm": "Are you sure you want to delete this brand?"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "description": "Track online purchases, customer shipments, and payment processing.",
+    "searchPlaceholder": "Search orders by order number, customer name or email...",
+    "fields": {
+      "orderNumber": "Order #",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "paymentStatus": "Payment Status",
+      "fulfillmentStatus": "Fulfillment",
+      "paymentMethod": "Payment Method",
+      "actions": "Actions"
+    },
+    "paymentStatuses": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "fulfillmentStatuses": {
+      "delivered": "Delivered",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "cancelled": "Cancelled"
+    },
+    "dialog": {
+      "viewTitle": "Order Details",
+      "viewDescription": "View customer order items, shipping destination, and fulfillment status.",
+      "customerDetails": "Customer Info",
+      "shippingAddress": "Shipping Destination",
+      "orderSummary": "Payment Summary",
+      "subtotal": "Subtotal",
+      "tax": "Estimated Tax",
+      "shipping": "Shipping Fee",
+      "discount": "Discount",
+      "total": "Grand Total",
+      "statusChange": "Update Status"
+    }
+  },
+  "customers": {
+    "title": "Customers",
+    "description": "Manage customer accounts, purchase histories, and contact info.",
+    "newCustomer": "Add Customer",
+    "searchPlaceholder": "Search customers by name, email, or city...",
+    "fields": {
+      "name": "Customer Name",
+      "email": "Email Address",
+      "phone": "Phone Number",
+      "location": "Location",
+      "ordersCount": "Orders",
+      "totalSpent": "Total Spent",
+      "lastOrder": "Last Order",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "dialog": {
+      "createTitle": "Add Customer",
+      "createDescription": "Create a new customer profile.",
+      "editTitle": "Edit Customer",
+      "editDescription": "Update customer details and contact information.",
+      "deleteConfirm": "Are you sure you want to delete this customer?"
+    }
+  },
+  "coupons": {
+    "title": "Coupons",
+    "description": "Create promotional discount vouchers, coupon codes, and special offers.",
+    "newCoupon": "Add Coupon",
+    "searchPlaceholder": "Search coupon codes...",
+    "fields": {
+      "code": "Coupon Code",
+      "type": "Discount Type",
+      "value": "Discount Value",
+      "minSpend": "Min Purchase",
+      "usage": "Usage / Limit",
+      "expiresAt": "Expiration Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "types": {
+      "percentage": "Percentage (%)",
+      "fixed_amount": "Fixed Amount ($)",
+      "free_shipping": "Free Shipping"
+    },
+    "statuses": {
+      "active": "Active",
+      "expired": "Expired",
+      "disabled": "Disabled"
+    },
+    "dialog": {
+      "createTitle": "Create Discount Coupon",
+      "createDescription": "Configure coupon promo code, discount amount, and expiry.",
+      "editTitle": "Edit Coupon",
+      "editDescription": "Update coupon rules and expiration date.",
+      "deleteConfirm": "Are you sure you want to delete this coupon?"
+    }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "description": "Moderate customer ratings, product feedback, and testimonials.",
+    "searchPlaceholder": "Search reviews by product or customer...",
+    "fields": {
+      "product": "Product",
+      "customer": "Customer",
+      "rating": "Rating",
+      "review": "Review",
+      "date": "Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "delete": "Delete"
+    }
+  },
+  "reports": {
+    "title": "Reports & Analytics",
+    "description": "Comprehensive store performance reports, revenue charts, and sales breakdowns.",
+    "metrics": {
+      "grossRevenue": "Gross Revenue",
+      "netSales": "Net Sales",
+      "totalOrders": "Completed Orders",
+      "aov": "Average Order Value",
+      "returnRate": "Return Rate",
+      "repeatRate": "Repeat Customer Rate"
+    },
+    "charts": {
+      "salesTrend": "Monthly Revenue & Order Volume",
+      "salesTrendDesc": "Sales performance throughout the current fiscal calendar.",
+      "categoryShare": "Revenue by Product Category",
+      "categoryShareDesc": "Category sales volume distribution.",
+      "topProducts": "Top Performing Products",
+      "topProductsDesc": "Best sellers ranked by total gross revenue generated."
+    }
+  },
+  "settings": {
+    "title": "Store Settings",
+    "description": "Configure your WooCommerce-style store profile, payment gateways, base address, and currency rules.",
+    "sidebar": {
+      "store": "Store Settings",
+      "storeDesc": "Store identity, selling locations, and general rules",
+      "siteVisibility": "Site Visibility",
+      "siteVisibilityDesc": "Coming soon landing page and live store accessibility",
+      "payments": "Payments",
+      "paymentsDesc": "Payment gateways, Stripe, PayPal, and offline methods",
+      "address": "Store Address",
+      "addressDesc": "Physical headquarters, returns, and warehouse address",
+      "currency": "Currency Options",
+      "currencyDesc": "Currency symbol, position, separators, and decimals"
+    },
+    "store": {
+      "title": "Store Settings",
+      "description": "Configure store identity, customer purchasing restrictions, and general store features.",
+      "identityTitle": "Store Identity",
+      "identityDesc": "Public branding and communication contact details.",
+      "locationsTitle": "Selling & Shipping Locations",
+      "locationsDesc": "Determine which countries can browse and purchase products.",
+      "featuresTitle": "Store Features & Policies",
+      "featuresDesc": "Tax calculations, coupon promotions, and checkout experience.",
+      "storeName": "Store Name",
+      "storeTagline": "Store Tagline",
+      "storeEmail": "Contact Email",
+      "storePhone": "Customer Support Phone",
+      "storeNotice": "Store Notice Banner",
+      "sellingLocations": "Selling Location(s)",
+      "shippingLocations": "Shipping Location(s)",
+      "defaultLocation": "Default Customer Location",
+      "enableTaxes": "Enable Taxes",
+      "enableTaxesDesc": "Calculate taxes automatically at checkout",
+      "taxRate": "Default Tax Rate (%)",
+      "enableCoupons": "Enable Coupons",
+      "enableCouponsDesc": "Allow coupon codes in cart and checkout",
+      "lowStockAlert": "Low Stock Threshold Alert",
+      "freeShipping": "Free Shipping Minimum ($)",
+      "enableReviews": "Enable Product Reviews",
+      "enableReviewsDesc": "Allow verified purchasers to write ratings and reviews",
+      "guestCheckout": "Allow Guest Checkout",
+      "guestCheckoutDesc": "Allow customers to place orders without creating an account",
+      "saveSuccess": "Store settings saved successfully."
+    },
+    "siteVisibility": {
+      "title": "Site Visibility",
+      "description": "Manage how your site appears to visitors. Learn more",
+      "manageVisibility": "Manage how your site appears to visitors.",
+      "learnMore": "Learn more",
+      "comingSoon": "Coming soon",
+      "comingSoonDesc": "Your site is hidden from visitors behind a “Coming soon” landing page until it’s ready for viewing.",
+      "live": "Live",
+      "liveDesc": "Your entire site is visible to everyone.",
+      "displayBadge": "Display site visibility badge in admin bar",
+      "displayBadgeDesc": "Show the site visibility status badge in the WordPress admin bar.",
+      "saveSuccess": "Site visibility settings saved successfully."
+    },
+    "payments": {
+      "title": "Payment Gateways",
+      "description": "Manage installed payment methods and checkout gateways for receiving orders.",
+      "totalGateways": "Total Gateways",
+      "activeGateways": "Active Gateways",
+      "testMode": "Sandbox Test Mode",
+      "manage": "Manage",
+      "status": "Status",
+      "active": "Active",
+      "disabled": "Disabled",
+      "sandbox": "Test Mode",
+      "saveSuccess": "Payment gateways updated successfully."
+    },
+    "address": {
+      "title": "Store Address",
+      "description": "Configure your primary store headquarters and fulfillment warehouse location.",
+      "baseTitle": "Primary Store Location",
+      "baseDesc": "The physical headquarters where your business is legally registered.",
+      "warehouseTitle": "Warehouse & Returns",
+      "warehouseDesc": "Origin location for shipping calculations and return package routing.",
+      "addressLine1": "Address Line 1",
+      "addressLine2": "Address Line 2 (Optional)",
+      "city": "City",
+      "state": "State / Province",
+      "country": "Country / Region",
+      "zip": "Postcode / ZIP",
+      "warehouseSame": "Warehouse address is the same as store base address",
+      "warehouseName": "Warehouse / Facility Name",
+      "warehousePhone": "Receiving Contact Phone",
+      "saveSuccess": "Store address saved successfully."
+    },
+    "currency": {
+      "title": "Currency Options",
+      "description": "Configure standard currency symbols, formatting positions, and decimal separators.",
+      "configTitle": "Currency Configuration",
+      "configDesc": "Rules that control how prices are displayed in your store catalog and checkout.",
+      "previewTitle": "Live Storefront Preview",
+      "previewDesc": "Real-time preview of how product prices will appear to customers.",
+      "currency": "Currency",
+      "currencyPosition": "Currency Position",
+      "thousandSeparator": "Thousand Separator",
+      "decimalSeparator": "Decimal Separator",
+      "decimalPlaces": "Number of Decimals",
+      "priceSuffix": "Price Display Suffix",
+      "saveSuccess": "Currency options saved successfully."
+    }
+  }
+}

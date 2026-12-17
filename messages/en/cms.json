@@ -1,0 +1,236 @@
+{
+  "posts": {
+    "title": "Posts",
+    "description": "Manage blog articles, announcements, and rich media publications.",
+    "newPost": "New Post",
+    "searchPlaceholder": "Search posts by title, excerpt or author...",
+    "fields": {
+      "title": "Title",
+      "author": "Author",
+      "category": "Category",
+      "status": "Status",
+      "excerpt": "Excerpt",
+      "publishedAt": "Published At",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "published": "Published",
+      "draft": "Draft",
+      "archived": "Archived"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "quickEdit": "Quick Edit",
+      "fullEdit": "Full Edit",
+      "copyId": "Copy ID",
+      "delete": "Delete"
+    },
+    "dialog": {
+      "quickEditTitle": "Quick Edit Post",
+      "quickEditDescription": "Update the title, rich text content, and publishing status.",
+      "createTitle": "Create New Post",
+      "createDescription": "Create a new article with title, rich content, and status.",
+      "titlePlaceholder": "Enter post title...",
+      "excerptPlaceholder": "Write a short summary or excerpt...",
+      "contentPlaceholder": "Write your post content here...",
+      "openFullEdit": "Open in Full Editor",
+      "save": "Save Changes",
+      "create": "Create Post"
+    },
+    "editor": {
+      "editTitle": "Edit Post",
+      "createTitle": "Create Post",
+      "backToPosts": "Back to Posts",
+      "mainColumnTitle": "Main Content",
+      "titleLabel": "Post Title",
+      "titlePlaceholder": "Enter an engaging post title...",
+      "excerptLabel": "Excerpt",
+      "excerptPlaceholder": "Write a short summary or excerpt before the full article...",
+      "contentLabel": "Article Content",
+      "contentPlaceholder": "Start writing your story with rich media...",
+      "sidebarTitle": "Publish Settings",
+      "slugLabel": "URL Slug",
+      "slugPlaceholder": "post-slug",
+      "statusLabel": "Status",
+      "authorLabel": "Author",
+      "categoryLabel": "Category",
+      "featuredImageLabel": "Featured Image",
+      "featuredImageDesc": "Select hero image using media selector",
+      "seoTitle": "Search Engine Optimization",
+      "metaTitleLabel": "Meta Title",
+      "metaTitlePlaceholder": "SEO Title (50-60 characters)",
+      "metaDescLabel": "Meta Description",
+      "metaDescPlaceholder": "Brief summary for search engine snippets...",
+      "serpPreview": "Search Result Preview",
+      "savePost": "Save Changes",
+      "publishPost": "Publish Post",
+      "preview": "Preview",
+      "wordCount": "Words",
+      "readingTime": "Reading time",
+      "postSavedSuccess": "Post updated successfully",
+      "postCreatedSuccess": "Post created successfully",
+      "postDeletedSuccess": "Post deleted successfully"
+    },
+    "empty": "No posts found",
+    "emptyDesc": "Get started by creating your first blog or news publication."
+  },
+  "pages": {
+    "title": "Pages",
+    "description": "Manage static pages, landing pages, and hierarchical site content.",
+    "newPage": "Add New Page",
+    "searchPlaceholder": "Search pages by title, slug, or content...",
+    "fields": {
+      "title": "Title",
+      "author": "Author",
+      "template": "Template",
+      "parent": "Parent Page",
+      "order": "Order",
+      "status": "Status",
+      "publishedAt": "Date",
+      "views": "Views",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "published": "Published",
+      "draft": "Draft",
+      "private": "Private",
+      "archived": "Archived"
+    },
+    "templates": {
+      "default": "Default Template",
+      "full_width": "Full Width",
+      "landing": "Landing Page",
+      "contact": "Contact Page",
+      "sidebar_left": "Sidebar Left",
+      "sidebar_right": "Sidebar Right"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "quickEdit": "Quick Edit",
+      "fullEdit": "Full Editor",
+      "copyId": "Copy ID",
+      "duplicate": "Duplicate",
+      "delete": "Trash"
+    },
+    "dialog": {
+      "quickEditTitle": "Quick Edit Page",
+      "quickEditDescription": "Update page attributes, template, and publishing status without leaving the list.",
+      "createTitle": "Add New Page",
+      "createDescription": "Create a new page with title, hierarchy attributes, and content.",
+      "titlePlaceholder": "Enter page title...",
+      "slugPlaceholder": "e.g. about-us",
+      "excerptPlaceholder": "Write an optional summary...",
+      "contentPlaceholder": "Write page content...",
+      "openFullEdit": "Open in Full Editor",
+      "save": "Save Changes",
+      "create": "Create Page"
+    },
+    "editor": {
+      "editTitle": "Edit Page",
+      "createTitle": "Add New Page",
+      "backToPages": "Back to Pages",
+      "mainColumnTitle": "Page Content",
+      "titleLabel": "Page Title",
+      "titlePlaceholder": "Enter page title...",
+      "excerptLabel": "Excerpt",
+      "excerptPlaceholder": "Write a short summary...",
+      "contentLabel": "Page Content",
+      "contentPlaceholder": "Design your page with rich text, blocks, and media...",
+      "sidebarTitle": "Page Settings",
+      "attributesTitle": "Page Attributes",
+      "templateLabel": "Template",
+      "parentLabel": "Parent Page",
+      "noParent": "(no parent)",
+      "orderLabel": "Order",
+      "orderDesc": "Determines menu order in navigation lists",
+      "slugLabel": "URL Slug",
+      "slugPlaceholder": "page-slug",
+      "statusLabel": "Status",
+      "authorLabel": "Author",
+      "featuredImageLabel": "Featured Image",
+      "featuredImageDesc": "Select hero or header banner image",
+      "seoTitle": "Search Engine Optimization",
+      "metaTitleLabel": "Meta Title",
+      "metaTitlePlaceholder": "SEO Title (50-60 characters)",
+      "metaDescLabel": "Meta Description",
+      "metaDescPlaceholder": "Brief summary for search engine results...",
+      "serpPreview": "Search Result Preview",
+      "savePage": "Save Changes",
+      "publishPage": "Publish Page",
+      "preview": "Preview Page",
+      "wordCount": "Words",
+      "readingTime": "Reading time",
+      "pageSavedSuccess": "Page updated successfully",
+      "pageCreatedSuccess": "Page created successfully",
+      "pageDeletedSuccess": "Page moved to trash"
+    },
+    "empty": "No pages found",
+    "emptyDesc": "Get started by creating your first static or landing page."
+  },
+  "categories": {
+    "title": "Categories",
+    "description": "Organize your articles and content taxonomy into structured topics.",
+    "newCategory": "New Category",
+    "searchPlaceholder": "Search categories...",
+    "fields": {
+      "name": "Name",
+      "slug": "Slug",
+      "postCount": "Posts",
+      "description": "Description",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "dialog": {
+      "createTitle": "Create Category",
+      "createDescription": "Add a new content category to organize your articles.",
+      "namePlaceholder": "e.g., Engineering, Design, Tutorials",
+      "slugPlaceholder": "e.g., engineering",
+      "descPlaceholder": "Describe the scope and topic of this category...",
+      "create": "Create Category"
+    },
+    "sheet": {
+      "title": "Category Details",
+      "description": "View details and content metrics for this category.",
+      "postsCount": "Associated Posts"
+    },
+    "empty": "No categories found",
+    "emptyDesc": "Create topic categories to classify your published articles."
+  },
+  "tags": {
+    "title": "Tags",
+    "description": "Granular keywords and labels to optimize search and article discovery.",
+    "newTag": "New Tag",
+    "searchPlaceholder": "Search tags...",
+    "fields": {
+      "name": "Tag Name",
+      "slug": "Slug",
+      "count": "Tagged Posts",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view": "View",
+      "edit": "Edit",
+      "delete": "Delete"
+    },
+    "dialog": {
+      "createTitle": "Create Tag",
+      "createDescription": "Add a new granular keyword tag for article classification.",
+      "namePlaceholder": "e.g., React, TypeScript, Performance",
+      "slugPlaceholder": "e.g., react",
+      "create": "Create Tag"
+    },
+    "sheet": {
+      "title": "Tag Details",
+      "description": "View details and usage statistics for this tag.",
+      "taggedCount": "Tagged Posts"
+    },
+    "empty": "No tags found",
+    "emptyDesc": "Add tags to help readers discover related stories and guides."
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Users",
+  "description": "Manage your organization members, invite new administrators, and set permissions.",
+  "inviteUser": "Invite User",
+  "exportUsers": "Export Users",
+  "searchPlaceholder": "Search users...",
+  "stats": {
+    "total": "Total Users",
+    "active": "Active",
+    "invited": "Invited",
+    "suspended": "Suspended"
+  },
+  "roles": {
+    "title": "Role",
+    "superadmin": "Super Admin",
+    "admin": "Admin",
+    "manager": "Manager",
+    "cashier": "Cashier",
+    "viewer": "Viewer"
+  },
+  "statuses": {
+    "title": "Status",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "fields": {
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "status": "Status",
+    "actions": "Actions",
+    "firstName": "First Name",
+    "lastName": "Last Name"
+  },
+  "actions": {
+    "title": "Actions",
+    "view": "View",
+    "edit": "Edit",
+    "delete": "Delete",
+    "copyId": "Copy ID",
+    "viewProfile": "View",
+    "editUser": "Edit",
+    "deleteUser": "Delete",
+    "confirmDelete": "Are you sure you want to delete this user? This action cannot be undone."
+  },
+  "inviteModal": {
+    "title": "Invite Team Member",
+    "description": "Send an invitation email with a secure link to join your workspace.",
+    "firstNameLabel": "First Name",
+    "lastNameLabel": "Last Name",
+    "emailLabel": "Email Address",
+    "roleLabel": "Role",
+    "selectRole": "Select role",
+    "sendInvite": "Send Invitation",
+    "cancel": "Cancel"
+  },
+  "editDialog": {
+    "title": "Edit User",
+    "description": "Update personal details, assign workspace roles, and toggle user active status.",
+    "nameLabel": "Full Name",
+    "emailLabel": "Email Address",
+    "roleLabel": "Role",
+    "statusLabel": "Status",
+    "cancel": "Cancel",
+    "save": "Save Changes"
+  },
+  "viewSheet": {
+    "title": "User Profile",
+    "description": "Personal details, role permissions, and workspace access status.",
+    "id": "User ID",
+    "name": "Full Name",
+    "email": "Email Address",
+    "role": "Role",
+    "status": "Status",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "deleteDialog": {
+    "title": "Delete User",
+    "description": "Are you sure you want to delete this user? All access and privileges will be revoked permanently.",
+    "cancel": "Cancel",
+    "delete": "Delete"
+  }
+}
