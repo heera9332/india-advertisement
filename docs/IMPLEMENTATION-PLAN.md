@@ -1,102 +1,52 @@
-# Implementation Plan
+# Implementation Plan — India Advertisement
 
-## Milestone 1: Bootstrap
+## Milestone Status Overview
 
-Create the Next.js project and configure:
+### Milestone 1 — Core App & Dashboard Streamlining (Completed)
+- Clone base Next.js 16 + `shadcn/ui` workspace and configure India Advertisement metadata (`src/config/site.ts`), Lexend typography, and `next-intl` routing (`en`, `hi`).
+- Retain `/dashboard`, `/dashboard/reviews`, `/dashboard/reports`, `/dashboard/notifications`, `/dashboard/help-center`, `/dashboard/settings/*`, `(auth)`, and `(errors)`.
+- Remove unrelated demo modules (`notes`, `tasks`, `projects`, `users`, `chats`, `cms`, `apps`, standalone `media` page, `settings/display`, `settings/appearance`).
 
-- TypeScript
-- Tailwind
-- shadcn/ui
-- ESLint
-- Prettier
-- pnpm
-- Lexend
+### Milestone 2 — Payload CMS 3 & PostgreSQL Setup (Completed)
+- Configure `src/payload.config.ts` with `@payloadcms/db-postgres` (`DATABASE_URL || DATABASE_URI`), `@payloadcms/richtext-lexical`, and `sharp`.
+- Mount Payload Admin (`/admin`) and REST/GraphQL API (`/api/[...slug]`) under `src/app/(payload)/` and bypass `next-intl` locale rewrites in `src/proxy.ts`.
+- Create `Media` and `Users` collections (`role`: `admin | vendor | customer`, `displayName`, `avatar`, `phone`, `address`, WooCommerce-style `billing` & `shipping` groups).
+- Implement idempotent `pnpm seed` CLI (`src/seed/index.ts`, `src/seed/users.ts`).
 
-Acceptance:
+### Milestone 3 — India Geography, Global Theming & Brand Identity (Completed)
+- Populate all 36 Indian States/UTs and 794 districts in `src/data/india-locations.ts`.
+- Enforce `shadcn/ui` `Select` on frontend billing/shipping forms and custom `CitySelectField` in Payload Admin.
+- Implement `ThemeSettingsGlobal` (`src/globals/ThemeSettings.ts`), `/api/theme-settings`, `getGlobalThemeSettings()`, and `/dashboard/settings/theme`.
+- Generate app logo/icons (`public/logo.png`, `icon-*.png`, `icon.svg`), configure `next.config.ts` `localPatterns`, and customize `/admin` branding (`AdminLogo`, `AdminIcon`).
 
-- `pnpm dev` works
-- `pnpm build` works
-- no TypeScript errors
-- no lint errors
+---
 
-## Milestone 2: Admin Shell
+### Milestone 4 — Authentication & Access Wiring (Next)
+- Wire `(auth)` sign-in, sign-up, forgot-password, and OTP screens to Payload Auth (`/api/users/login`, `/api/users`, `/api/users/forgot-password`).
+- Hydrate current authenticated Payload user in `/dashboard` and `/dashboard/settings/*` instead of mock profile fallbacks.
+- Protect `/dashboard` routes in server layouts/middleware based on authenticated session and role (`admin`, `vendor`, `customer`).
 
-Build:
+### Milestone 5 — Categories, Locations & Business Directory Collections
+- Add Payload `categories`, `locations`, and `businesses` collections + access rules (`overrideAccess: false` for user calls).
+- Seed default Indian business categories and sync `locations` records with `src/data/india-locations.ts`.
+- Run `pnpm generate:types` and database migrations/schema push.
 
-- Dashboard layout
-- Sidebar
-- Header
-- Mobile navigation
-- Breadcrumbs
-- User menu
-- Theme switcher
+### Milestone 6 — Public Discovery, Search & Business Detail Pages
+- Build `/search`, `/[state]/[district]`, and `/business/[slug]` App Router pages powered by PostgreSQL + PostGIS/text filtering.
+- Connect the landing page `DiscoveryExperience` search bar to `/search` query parameters.
+- Render structured `LocalBusiness` JSON-LD and dynamic metadata.
 
-Acceptance:
+### Milestone 7 — Live Enquiries, Reviews & Notifications
+- Add Payload `enquiries` and `reviews` collections with rating rollup hooks on `businesses`.
+- Connect `/dashboard/reviews` and `/dashboard/notifications` to live Payload collections (retaining loading, empty, error states).
+- Add enquiry/lead submission actions on public business detail pages.
 
-- Desktop and mobile layouts work
-- Navigation is config-driven
-- Theme persists
+### Milestone 8 — Vendor Ads, Plans & Razorpay Monetization
+- Add `plans`, `subscriptions`, `advertisements`, and `payments` collections.
+- Build Razorpay order creation and verified webhook handlers + GST invoice generation.
+- Wire vendor `/dashboard/settings/billing` and `/dashboard/settings/payment` to real subscription data.
 
-## Milestone 3: Reusable Data Infrastructure
-
-Build:
-
-- DataTable
-- Search
-- Filters
-- Sorting
-- Pagination
-- Column visibility
-- Row selection
-- Empty/loading/error states
-
-Acceptance:
-
-- Users page demonstrates all major table capabilities
-
-## Milestone 4: Forms
-
-Build:
-
-- Form wrapper
-- Validation
-- Input variants
-- Select
-- Combobox
-- Date picker
-- File upload
-- Error handling
-
-Acceptance:
-
-- Create/edit user flow works
-
-## Milestone 5: Dashboard
-
-Build:
-
-- Stat cards
-- Charts
-- Recent activity
-- Revenue overview
-- Quick actions
-
-Acceptance:
-
-- SaaS dashboard is polished and responsive
-
-## Milestone 6: Business Modules
-
-Implement users, products, orders, projects, billing, notifications, messages, and settings.
-
-## Milestone 7: Authentication and RBAC
-
-Add authentication abstraction, protected routes, roles, permissions, and permission-aware UI.
-
-## Milestone 8: Testing
-
-Add Vitest/Testing Library and Playwright coverage for critical workflows.
-
-## Milestone 9: Documentation
-
-Document installation, customization, architecture, theming, modules, and deployment.
+### Milestone 9 — PWA, Testing & Production Hardening
+- Add `manifest.webmanifest`, service worker offline support, and S3 media adapter config.
+- Add `Vitest` + Testing Library + `Playwright` test suites covering auth, directory search, enquiries, global theme persistence, and payment webhooks.
+- Clean up remaining pre-existing lint items across untouched template components before final release.
