@@ -1,45 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <defs>
-    <linearGradient id="adminKitBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19" />
-      <stop offset="100%" stop-color="#020617" />
-    </linearGradient>
-    <linearGradient id="adminKitBorder" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4" />
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.15" />
-    </linearGradient>
-    <linearGradient id="tileTopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8" />
-      <stop offset="100%" stop-color="#2563eb" />
-    </linearGradient>
-    <linearGradient id="tileBottomLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06b6d4" />
-      <stop offset="100%" stop-color="#0284c7" />
-    </linearGradient>
-    <linearGradient id="tileTopRight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#818cf8" />
-      <stop offset="100%" stop-color="#6366f1" />
-    </linearGradient>
-    <linearGradient id="tileBottomRight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#a855f7" />
-      <stop offset="100%" stop-color="#4f46e5" />
-    </linearGradient>
-  </defs>
+  <rect width="128" height="128" rx="28" fill="#0f172a" />
+  <rect width="126" height="126" x="1" y="1" rx="27" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5" />
 
-  <!-- Background Card -->
-  <rect width="128" height="128" rx="28" fill="url(#adminKitBg)" />
-  <rect width="126" height="126" x="1" y="1" rx="27" fill="none" stroke="url(#adminKitBorder)" stroke-width="1.5" />
+  <!-- Signal / broadcast arcs -->
+  <path
+    d="M 64 22 A 42 42 0 0 1 106 64"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 64 33 A 31 31 0 0 1 95 64"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
 
-  <!-- Dashboard Grid Tiles -->
-  <!-- Top Left: Tall (w:36, h:48) -->
-  <rect x="24" y="24" width="36" height="48" rx="8" fill="url(#tileTopLeft)" />
+  <!-- Saffron location pin -->
+  <path
+    d="M 64 40 C 48.5 40 36 52.5 36 68 C 36 86.5 64 108 64 108 C 64 108 92 86.5 92 68 C 92 52.5 79.5 40 64 40 Z"
+    fill="#f97316"
+  />
 
-  <!-- Bottom Left: Short (w:36, h:24) -->
-  <rect x="24" y="80" width="36" height="24" rx="8" fill="url(#tileBottomLeft)" />
-
-  <!-- Top Right: Short (w:36, h:24) -->
-  <rect x="68" y="24" width="36" height="24" rx="8" fill="url(#tileTopRight)" />
-
-  <!-- Bottom Right: Tall (w:36, h:48) -->
-  <rect x="68" y="56" width="36" height="48" rx="8" fill="url(#tileBottomRight)" />
+  <!-- Inner navy ring and emerald center dot -->
+  <circle cx="64" cy="67" r="14" fill="#0f172a" />
+  <circle cx="64" cy="67" r="6.5" fill="#10b981" />
 </svg>

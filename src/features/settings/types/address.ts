@@ -8,6 +8,7 @@ export interface CountryOption {
 export interface StateOption {
   code: string
   name: string
+  districts?: string[]
   cities?: string[]
 }
 

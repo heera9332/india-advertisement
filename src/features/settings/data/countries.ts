@@ -1,4 +1,4 @@
-import { INDIA_COUNTRY, getCitiesForIndiaState } from "@/data/india-locations"
+import { INDIA_COUNTRY, getDistrictsForIndiaState } from "@/data/india-locations"
 import type { CountryOption, StateOption } from "../types/address"
 
 export const COUNTRIES: CountryOption[] = [INDIA_COUNTRY]
@@ -14,7 +14,7 @@ export function getStatesForCountry(countryCode: string): StateOption[] {
 
 export function getCitiesForState(countryCode: string, stateNameOrCode: string): string[] {
   if (countryCode.toUpperCase() === INDIA_COUNTRY.code) {
-    return getCitiesForIndiaState(stateNameOrCode)
+    return getDistrictsForIndiaState(stateNameOrCode)
   }
   const states = getStatesForCountry(countryCode)
   const normalized = stateNameOrCode.trim().toLowerCase()

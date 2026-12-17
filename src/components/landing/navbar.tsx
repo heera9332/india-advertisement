@@ -2,9 +2,10 @@
 
 import * as React from "react"
 import { Link } from "@/i18n/routing"
-import { Menu, ArrowRight, Compass, LayoutDashboard } from "lucide-react"
+import { Menu, ArrowRight, LayoutDashboard } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { marketingNav } from "@/config/navigation"
+import { BrandLogoMark } from "@/components/brand-logo"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LocaleSwitcher } from "@/components/locale-switcher"
@@ -22,9 +23,10 @@ export function Navbar() {
             href="/"
             className="flex items-center gap-2.5 font-bold tracking-tight text-foreground group shrink-0"
           >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm transition-transform group-hover:scale-105">
-              <Compass className="size-4.5" />
-            </span>
+            <BrandLogoMark
+              size={34}
+              className="transition-transform group-hover:scale-105"
+            />
             <div className="flex flex-col leading-none">
               <span className="font-heading text-base sm:text-lg font-semibold tracking-tight">
                 {siteConfig.name}
@@ -100,9 +102,7 @@ export function Navbar() {
             header={
               <AppSheet.Header>
                 <AppSheet.Title className="flex items-center gap-2.5">
-                  <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                    <Compass className="size-4" />
-                  </span>
+                  <BrandLogoMark size={28} />
                   <span className="font-heading text-base font-semibold">
                     {siteConfig.name}
                   </span>

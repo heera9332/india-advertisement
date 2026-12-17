@@ -2,7 +2,6 @@ import {
   LayoutDashboard,
   Settings,
   HelpCircle,
-  Command,
   GalleryVerticalEnd,
   AudioWaveform,
   UserCog,
@@ -17,6 +16,7 @@ import {
   ShieldCheck,
   Palette,
 } from "lucide-react";
+import { BrandSidebarIcon } from "@/components/brand-logo";
 import type { SidebarData } from "../types";
 
 export const sidebarData: SidebarData = {
@@ -29,7 +29,7 @@ export const sidebarData: SidebarData = {
   teams: [
     {
       name: "India Advertisement",
-      logo: Command,
+      logo: BrandSidebarIcon,
       plan: "National Directory",
     },
     {

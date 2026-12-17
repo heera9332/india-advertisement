@@ -1,7 +1,8 @@
 import { Link } from "@/i18n/routing"
-import { Compass, ShieldCheck } from "lucide-react"
+import { ShieldCheck } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { footerNav } from "@/config/navigation"
+import { BrandLogoMark } from "@/components/brand-logo"
 
 export function Footer() {
   return (
@@ -14,9 +15,7 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2.5 font-bold tracking-tight text-foreground"
             >
-              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Compass className="size-4" />
-              </span>
+              <BrandLogoMark size={32} />
               <span className="font-heading text-lg font-semibold tracking-tight">
                 {siteConfig.name}
               </span>

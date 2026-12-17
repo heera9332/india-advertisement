@@ -3,7 +3,7 @@
 import React from 'react'
 import { SelectInput, useField, useFormFields } from '@payloadcms/ui'
 import type { OptionObject, TextFieldClientComponent } from 'payload'
-import { getCitiesForIndiaState } from '@/data/india-locations'
+import { getDistrictsForIndiaState } from '@/data/india-locations'
 
 export const CitySelectField: TextFieldClientComponent = ({ field, path, readOnly }) => {
   const { value, setValue, showError, errorMessage } = useField<string>({ path })
@@ -14,12 +14,12 @@ export const CitySelectField: TextFieldClientComponent = ({ field, path, readOnl
     return typeof stateField?.value === 'string' ? stateField.value : ''
   })
 
-  const cities = React.useMemo(() => {
+  const districts = React.useMemo(() => {
     if (!selectedState) return []
-    return getCitiesForIndiaState(selectedState)
+    return getDistrictsForIndiaState(selectedState)
   }, [selectedState])
 
-  // Clear or update city only when the user actively changes the state after mount
+  // Clear or update district/city only when the user actively changes the state after mount
   const previousStateRef = React.useRef<string>(selectedState)
   React.useEffect(() => {
     if (previousStateRef.current === selectedState) return
@@ -30,22 +30,22 @@ export const CitySelectField: TextFieldClientComponent = ({ field, path, readOnl
       return
     }
 
-    const nextCities = getCitiesForIndiaState(selectedState)
-    if (value && !nextCities.includes(value)) {
-      setValue(nextCities[0] ?? '')
+    const nextDistricts = getDistrictsForIndiaState(selectedState)
+    if (value && !nextDistricts.includes(value)) {
+      setValue(nextDistricts[0] ?? '')
     }
   }, [selectedState, value, setValue])
 
   const options = React.useMemo<OptionObject[]>(() => {
-    const list = [...cities]
+    const list = [...districts]
     if (value && !list.includes(value)) {
       list.unshift(value)
     }
-    return list.map((city) => ({
-      label: city,
-      value: city,
+    return list.map((district) => ({
+      label: district,
+      value: district,
     }))
-  }, [cities, value])
+  }, [districts, value])
 
   return (
     <SelectInput
@@ -57,7 +57,7 @@ export const CitySelectField: TextFieldClientComponent = ({ field, path, readOnl
       isClearable
       showError={showError}
       Error={errorMessage}
-      placeholder={selectedState ? 'Select a city' : 'Select a state first'}
+      placeholder={selectedState ? 'Select a district / city' : 'Select a state first'}
       options={options}
       value={value ?? ''}
       onChange={(selected) => {

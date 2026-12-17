@@ -16,6 +16,18 @@ const nextConfig: NextConfig = {
       {
         pathname: "/api/media/file/**",
       },
+      {
+        pathname: "/logo.png",
+      },
+      {
+        pathname: "/icon-*.png",
+      },
+      {
+        pathname: "/avatars/**",
+      },
+      {
+        pathname: "/images/**",
+      },
     ],
   },
   webpack: (webpackConfig) => {

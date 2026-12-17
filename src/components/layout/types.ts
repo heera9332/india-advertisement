@@ -1,3 +1,4 @@
+import type * as React from "react"
 import type { LucideIcon } from "lucide-react"
 
 export interface BaseNavItem {
@@ -28,7 +29,7 @@ export interface NavGroup {
 
 export interface Team {
   name: string
-  logo: LucideIcon
+  logo: React.ComponentType<{ className?: string }> | React.ReactNode
   plan: string
 }
 

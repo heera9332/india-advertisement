@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/routing"
-import { Command } from "lucide-react"
 import { siteConfig } from "@/config/site"
+import { BrandLogoMark } from "@/components/brand-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LocaleSwitcher } from "@/components/locale-switcher"
 
@@ -18,10 +18,8 @@ export default function AuthLayout({
 
       <div className="mx-auto flex w-full flex-col justify-center space-y-4 sm:w-95">
         <div className="flex flex-col items-center space-y-2 text-center">
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
-              <Command className="size-4" />
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <BrandLogoMark size={32} />
             <span className="font-heading text-lg font-bold tracking-tight">
               {siteConfig.name}
             </span>
