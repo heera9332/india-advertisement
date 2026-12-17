@@ -34,13 +34,21 @@ interface ThemeSettingsContextType {
   setFont: (font: ThemeFont) => void
   displayFont: ThemeFont
   setDisplayFont: (font: ThemeFont) => void
+  globalTheme: ThemeSettings
+  applyThemeSettings: (settings: ThemeSettings) => void
+  syncSavedGlobalTheme: (settings: ThemeSettings) => void
   resetThemeSettings: () => void
   isMounted: boolean
 }
 
 const THEME_SETTINGS_STORAGE_KEY = "theme_settings"
+const GLOBAL_THEME_BASELINE_KEY = "global_theme_baseline"
 
 type Listener = () => void
+
+function serializeThemeSettings(settings: ThemeSettings): string {
+  return `${settings.theme ?? "system"}:${settings.color}:${settings.radius}:${settings.layout}:${settings.sidebarVariant}:${settings.font}:${settings.displayFont}`
+}
 
 class ThemeStore {
   theme: ThemeMode = DEFAULT_THEME_SETTINGS.theme ?? "system"
@@ -50,6 +58,7 @@ class ThemeStore {
   sidebarVariant: SidebarVariant = DEFAULT_THEME_SETTINGS.sidebarVariant
   font: ThemeFont = DEFAULT_THEME_SETTINGS.font
   displayFont: ThemeFont = DEFAULT_THEME_SETTINGS.displayFont
+  globalDefaults: ThemeSettings = DEFAULT_THEME_SETTINGS
 
   private listeners: Set<Listener> = new Set()
   private initialized = false
@@ -79,54 +88,37 @@ class ThemeStore {
     }
   }
 
-  private loadFromStorage() {
+  private applyValues(settings: ThemeSettings) {
+    this.theme = settings.theme ?? "system"
+    this.color = settings.color
+    this.radius = settings.radius
+    this.layout = settings.layout
+    this.sidebarVariant = settings.sidebarVariant
+    this.font = settings.font
+    this.displayFont = settings.displayFont
+  }
+
+  private loadFromStorage(globalDefaults: ThemeSettings) {
+    this.globalDefaults = globalDefaults
+    const incomingBaseline = serializeThemeSettings(globalDefaults)
+
     try {
+      const previousBaseline = localStorage.getItem(GLOBAL_THEME_BASELINE_KEY)
+      if (previousBaseline !== incomingBaseline) {
+        // Server global settings changed (or first load): adopt global defaults
+        this.applyValues(globalDefaults)
+        localStorage.setItem(GLOBAL_THEME_BASELINE_KEY, incomingBaseline)
+        this.save()
+        return
+      }
+
       let settings: Partial<ThemeSettings> | null = null
       const raw = localStorage.getItem(THEME_SETTINGS_STORAGE_KEY)
       if (raw) {
         settings = JSON.parse(raw) as Partial<ThemeSettings>
-      } else {
-        // Fallback for migration from legacy separate keys
-        const legacyTheme = localStorage.getItem("theme")
-        const legacyColor = localStorage.getItem("theme-color") as ThemeColor | null
-        const legacyRadius = localStorage.getItem("theme-radius")
-        const legacyLayout = localStorage.getItem("theme-layout") as ThemeLayout | null
-        const legacySidebar = localStorage.getItem("theme-sidebar-variant") as SidebarVariant | null
-        const legacyFont = localStorage.getItem("theme-font") as ThemeFont | null
-        const legacyDisplayFont = localStorage.getItem("theme-display-font") as ThemeFont | null
-
-        if (
-          legacyTheme ||
-          legacyColor ||
-          legacyRadius ||
-          legacyLayout ||
-          legacySidebar ||
-          legacyFont ||
-          legacyDisplayFont
-        ) {
-          settings = {
-            ...(legacyTheme === "light" || legacyTheme === "dark" || legacyTheme === "system"
-              ? { theme: legacyTheme }
-              : {}),
-            ...(legacyColor ? { color: legacyColor } : {}),
-            ...(legacyRadius ? { radius: parseFloat(legacyRadius) as ThemeRadius } : {}),
-            ...(legacyLayout ? { layout: legacyLayout } : {}),
-            ...(legacySidebar ? { sidebarVariant: legacySidebar } : {}),
-            ...(legacyFont ? { font: legacyFont } : {}),
-            ...(legacyDisplayFont ? { displayFont: legacyDisplayFont } : {}),
-          }
-          try {
-            localStorage.removeItem("theme-color")
-            localStorage.removeItem("theme-radius")
-            localStorage.removeItem("theme-layout")
-            localStorage.removeItem("theme-sidebar-variant")
-            localStorage.removeItem("theme-font")
-            localStorage.removeItem("theme-display-font")
-          } catch {
-            // Ignore
-          }
-        }
       }
+
+      this.applyValues(globalDefaults)
 
       if (
         settings?.theme &&
@@ -175,7 +167,7 @@ class ThemeStore {
 
       this.save()
     } catch {
-      // Ignore
+      this.applyValues(globalDefaults)
     }
   }
 
@@ -270,14 +262,16 @@ class ThemeStore {
     }
   }
 
-  init() {
+  init(globalDefaults: ThemeSettings) {
     if (typeof window === "undefined") return
 
     if (!this.initialized) {
       this.initialized = true
-      this.loadFromStorage()
+      this.loadFromStorage(globalDefaults)
       this.setupObserver()
       this.setupMediaQuery()
+    } else if (serializeThemeSettings(this.globalDefaults) !== serializeThemeSettings(globalDefaults)) {
+      this.loadFromStorage(globalDefaults)
     }
 
     this.ensureAttributes()
@@ -292,7 +286,7 @@ class ThemeStore {
   }
 
   getSnapshot = () => {
-    return `${this.theme}:${this.color}:${this.radius}:${this.layout}:${this.sidebarVariant}:${this.font}:${this.displayFont}`
+    return `${this.theme}:${this.color}:${this.radius}:${this.layout}:${this.sidebarVariant}:${this.font}:${this.displayFont}|${serializeThemeSettings(this.globalDefaults)}`
   }
 
   setTheme(newTheme: ThemeMode) {
@@ -351,19 +345,26 @@ class ThemeStore {
     this.emitChange()
   }
 
-  reset(setThemeFn: (t: string) => void) {
-    this.theme = DEFAULT_THEME_SETTINGS.theme ?? "system"
-    this.color = DEFAULT_THEME_SETTINGS.color
-    this.radius = DEFAULT_THEME_SETTINGS.radius
-    this.layout = DEFAULT_THEME_SETTINGS.layout
-    this.sidebarVariant = DEFAULT_THEME_SETTINGS.sidebarVariant
-    this.font = DEFAULT_THEME_SETTINGS.font
-    this.displayFont = DEFAULT_THEME_SETTINGS.displayFont
-
+  applyAll(settings: ThemeSettings, setThemeFn: (t: string) => void) {
+    this.applyValues(settings)
     this.save()
     setThemeFn(this.theme)
     this.ensureAttributes()
     this.emitChange()
+  }
+
+  syncSavedGlobal(settings: ThemeSettings, setThemeFn: (t: string) => void) {
+    this.globalDefaults = settings
+    try {
+      localStorage.setItem(GLOBAL_THEME_BASELINE_KEY, serializeThemeSettings(settings))
+    } catch {
+      // Ignore
+    }
+    this.applyAll(settings, setThemeFn)
+  }
+
+  reset(setThemeFn: (t: string) => void) {
+    this.applyAll(this.globalDefaults, setThemeFn)
   }
 
   private emitChange() {
@@ -379,9 +380,13 @@ const ThemeSettingsContext = React.createContext<ThemeSettingsContextType | null
 
 const emptySubscribe = () => () => {}
 
-const SERVER_SNAPSHOT = `${DEFAULT_THEME_SETTINGS.theme}:${DEFAULT_THEME_SETTINGS.color}:${DEFAULT_THEME_SETTINGS.radius}:${DEFAULT_THEME_SETTINGS.layout}:${DEFAULT_THEME_SETTINGS.sidebarVariant}:${DEFAULT_THEME_SETTINGS.font}:${DEFAULT_THEME_SETTINGS.displayFont}`
-
-export function ThemeSettingsProvider({ children }: { children: React.ReactNode }) {
+export function ThemeSettingsProvider({
+  children,
+  globalTheme = DEFAULT_THEME_SETTINGS,
+}: {
+  children: React.ReactNode
+  globalTheme?: ThemeSettings
+}) {
   const { theme, setTheme } = useTheme()
   const pathname = usePathname()
 
@@ -392,8 +397,8 @@ export function ThemeSettingsProvider({ children }: { children: React.ReactNode 
   )
 
   React.useEffect(() => {
-    themeStore.init()
-  }, [])
+    themeStore.init(globalTheme)
+  }, [globalTheme])
 
   // Re-ensure attributes whenever the route / locale changes
   React.useEffect(() => {
@@ -416,10 +421,15 @@ export function ThemeSettingsProvider({ children }: { children: React.ReactNode 
     }
   }, [isMounted, theme, setTheme])
 
+  const serverSnapshot = React.useMemo(
+    () => `${serializeThemeSettings(globalTheme)}|${serializeThemeSettings(globalTheme)}`,
+    [globalTheme]
+  )
+
   const snapshot = React.useSyncExternalStore(
     themeStore.subscribe,
     themeStore.getSnapshot,
-    () => SERVER_SNAPSHOT
+    () => serverSnapshot
   )
 
   const handleSetTheme = React.useCallback(
@@ -456,27 +466,45 @@ export function ThemeSettingsProvider({ children }: { children: React.ReactNode 
     themeStore.setDisplayFont(f)
   }, [])
 
+  const applyThemeSettings = React.useCallback(
+    (settings: ThemeSettings) => {
+      themeStore.applyAll(settings, setTheme)
+    },
+    [setTheme]
+  )
+
+  const syncSavedGlobalTheme = React.useCallback(
+    (settings: ThemeSettings) => {
+      themeStore.syncSavedGlobal(settings, setTheme)
+    },
+    [setTheme]
+  )
+
   const resetThemeSettings = React.useCallback(() => {
     themeStore.reset(setTheme)
   }, [setTheme])
 
   const contextValue = React.useMemo<ThemeSettingsContextType>(() => {
     void snapshot
+    const currentGlobal = isMounted ? themeStore.globalDefaults : globalTheme
     return {
-      theme: themeStore.theme,
+      theme: isMounted ? themeStore.theme : currentGlobal.theme,
       setTheme: handleSetTheme,
-      themeColor: themeStore.color,
+      themeColor: isMounted ? themeStore.color : currentGlobal.color,
       setThemeColor,
-      radius: themeStore.radius,
+      radius: isMounted ? themeStore.radius : currentGlobal.radius,
       setRadius,
-      layout: themeStore.layout,
+      layout: isMounted ? themeStore.layout : currentGlobal.layout,
       setLayout,
-      sidebarVariant: themeStore.sidebarVariant,
+      sidebarVariant: isMounted ? themeStore.sidebarVariant : currentGlobal.sidebarVariant,
       setSidebarVariant,
-      font: themeStore.font,
+      font: isMounted ? themeStore.font : currentGlobal.font,
       setFont,
-      displayFont: themeStore.displayFont,
+      displayFont: isMounted ? themeStore.displayFont : currentGlobal.displayFont,
       setDisplayFont,
+      globalTheme: currentGlobal,
+      applyThemeSettings,
+      syncSavedGlobalTheme,
       resetThemeSettings,
       isMounted,
     }
@@ -488,6 +516,9 @@ export function ThemeSettingsProvider({ children }: { children: React.ReactNode 
     setSidebarVariant,
     setFont,
     setDisplayFont,
+    globalTheme,
+    applyThemeSettings,
+    syncSavedGlobalTheme,
     resetThemeSettings,
     isMounted,
     snapshot,

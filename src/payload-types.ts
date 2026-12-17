@@ -87,8 +87,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'theme-settings': ThemeSetting;
+  };
+  globalsSelect: {
+    'theme-settings': ThemeSettingsSelect<false> | ThemeSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -123,6 +127,7 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: number;
+  role: 'admin' | 'vendor' | 'customer';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -241,6 +246,7 @@ export interface PayloadMigration {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -316,6 +322,52 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Global theme, colors, typography, radius, and layout defaults across the application.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theme-settings".
+ */
+export interface ThemeSetting {
+  id: number;
+  theme: 'system' | 'light' | 'dark';
+  color:
+    | 'zinc'
+    | 'slate'
+    | 'stone'
+    | 'gray'
+    | 'neutral'
+    | 'red'
+    | 'rose'
+    | 'orange'
+    | 'green'
+    | 'blue'
+    | 'yellow'
+    | 'violet';
+  radius: '0' | '0.3' | '0.5' | '0.75' | '1';
+  layout: 'fluid' | 'boxed';
+  sidebarVariant: 'default' | 'inset' | 'floating';
+  font: 'lexend' | 'inter' | 'geist' | 'plus-jakarta-sans' | 'manrope' | 'outfit' | 'dm-sans';
+  displayFont: 'lexend' | 'inter' | 'geist' | 'plus-jakarta-sans' | 'manrope' | 'outfit' | 'dm-sans';
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "theme-settings_select".
+ */
+export interface ThemeSettingsSelect<T extends boolean = true> {
+  theme?: T;
+  color?: T;
+  radius?: T;
+  layout?: T;
+  sidebarVariant?: T;
+  font?: T;
+  displayFont?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -7,6 +7,7 @@ import {
   Receipt,
   Truck,
   CreditCard,
+  Palette,
 } from "lucide-react"
 import type {
   SidebarNavItem,
@@ -81,6 +82,16 @@ export const settingsNavItems: SidebarNavItem[] = [
     href: "/dashboard/settings/notifications",
     icon: Bell,
   },
+  {
+    title: "Global Theme",
+    titleKey: "sidebar.appearance",
+    description: "Global color palette, typography, border radius, and layout defaults",
+    descriptionKey: "appearance.description",
+    href: "/dashboard/settings/theme",
+    icon: Palette,
+    badge: "Global",
+    badgeVariant: "secondary",
+  },
 ]
 
 /**
@@ -105,6 +116,6 @@ export const settingsNavGroups: SidebarNavGroup[] = [
   {
     title: "Preferences",
     titleKey: "groups.preferences",
-    items: [settingsNavItems[7]],
+    items: [settingsNavItems[7], settingsNavItems[8]],
   },
 ]

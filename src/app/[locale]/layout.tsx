@@ -13,6 +13,7 @@ import "@/styles/globals.css"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/toast"
 import { ThemeProvider } from "@/providers/theme-provider"
+import { getGlobalThemeSettings } from "@/lib/theme-settings"
 import { siteConfig } from "@/config/site"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
@@ -108,12 +109,19 @@ export default async function RootLayout({
   setRequestLocale(locale)
 
   const messages = await getMessages()
+  const globalTheme = await getGlobalThemeSettings()
   const isRtl = LOCALES_CONFIG[locale]?.dir === "rtl"
 
   return (
     <html
       lang={locale}
       dir={isRtl ? "rtl" : "ltr"}
+      data-theme={globalTheme.color}
+      data-layout={globalTheme.layout}
+      data-sidebar-variant={globalTheme.sidebarVariant}
+      data-font={globalTheme.font}
+      data-display-font={globalTheme.displayFont}
+      style={{ "--radius": `${globalTheme.radius}rem` } as React.CSSProperties}
       className={`${lexend.variable} ${inter.variable} ${geist.variable} ${plusJakartaSans.variable} ${manrope.variable} ${outfit.variable} ${dmSans.variable} font-sans h-full antialiased overflow-x-hidden`}
       suppressHydrationWarning
     >
@@ -124,9 +132,10 @@ export default async function RootLayout({
         <Analytics />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme={globalTheme.theme ?? "system"}
           enableSystem
           disableTransitionOnChange
+          globalTheme={globalTheme}
         >
           <NextIntlClientProvider messages={messages} locale={locale}>
             <TooltipProvider>

@@ -20,6 +20,8 @@ export default async function SettingsIndexPage({
     payment: "/dashboard/settings/payment",
     overview: "/dashboard/settings/overview",
     notifications: "/dashboard/settings/notifications",
+    theme: "/dashboard/settings/theme",
+    appearance: "/dashboard/settings/theme",
   }
 
   const destination = (tab && tabRoutes[tab]) || "/dashboard/settings/profile"

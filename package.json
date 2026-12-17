@@ -2,6 +2,7 @@
   "name": "india-advertisement",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --turbopack",
     "devsafe": "rm -rf .next && cross-env NODE_OPTIONS=--no-deprecation next dev --turbopack",
@@ -10,7 +11,8 @@
     "lint": "eslint",
     "payload": "cross-env NODE_OPTIONS=\"--no-deprecation --import tsx/esm\" payload --disable-transpile",
     "generate:importmap": "cross-env NODE_OPTIONS=\"--no-deprecation --import tsx/esm\" payload generate:importmap --disable-transpile",
-    "generate:types": "cross-env NODE_OPTIONS=\"--no-deprecation --import tsx/esm\" payload generate:types --disable-transpile"
+    "generate:types": "cross-env NODE_OPTIONS=\"--no-deprecation --import tsx/esm\" payload generate:types --disable-transpile",
+    "seed": "cross-env NODE_OPTIONS=\"--no-deprecation --import tsx/esm\" node src/seed/index.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

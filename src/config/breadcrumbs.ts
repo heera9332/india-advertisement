@@ -12,6 +12,7 @@ import {
   CreditCard,
   Star,
   BarChart3,
+  Palette,
 } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
@@ -91,6 +92,12 @@ export const routeConfigMap: Record<string, RouteConfig> = {
     defaultTitle: "Notifications",
     href: "/dashboard/notifications",
     icon: Bell,
+  },
+  theme: {
+    titleKey: "appearance",
+    defaultTitle: "Theme",
+    href: "/dashboard/settings/theme",
+    icon: Palette,
   },
   "help-center": {
     titleKey: "helpCenter",

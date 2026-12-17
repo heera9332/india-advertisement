@@ -15,6 +15,7 @@ import {
   Star,
   BarChart3,
   ShieldCheck,
+  Palette,
 } from "lucide-react";
 import type { SidebarData } from "../types";
 
@@ -130,6 +131,12 @@ export const sidebarData: SidebarData = {
               titleKey: "notifications",
               url: "/dashboard/settings/notifications",
               icon: Bell,
+            },
+            {
+              title: "Theme",
+              titleKey: "appearance",
+              url: "/dashboard/settings/theme",
+              icon: Palette,
             },
           ],
         },

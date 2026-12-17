@@ -31,6 +31,13 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { AppDialog } from "@/components/app-dialog"
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
   landingCategories,
   featuredBusinesses,
   landingStats,
@@ -177,22 +184,31 @@ export function DiscoveryExperience() {
           >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative sm:w-48 shrink-0">
-                <MapPin className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <MapPin className="pointer-events-none absolute left-3 top-1/2 z-10 size-4 -translate-y-1/2 text-muted-foreground" />
                 <label htmlFor="hero-city-select" className="sr-only">
                   Select city
                 </label>
-                <select
-                  id="hero-city-select"
+                <Select
                   value={selectedCity}
-                  onChange={(e) => setSelectedCity(e.target.value)}
-                  className="h-11 w-full appearance-none rounded-xl border border-input bg-background pl-9 pr-8 text-sm font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  onValueChange={(value) => {
+                    if (value) setSelectedCity(value)
+                  }}
                 >
-                  {CITY_OPTIONS.map((city) => (
-                    <option key={city} value={city}>
-                      {city}
-                    </option>
-                  ))}
-                </select>
+                  <SelectTrigger
+                    id="hero-city-select"
+                    aria-label="Select city"
+                    className="w-full rounded-xl bg-background pl-9 text-sm font-medium data-[size=default]:h-11"
+                  >
+                    <SelectValue placeholder="All Cities" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CITY_OPTIONS.map((city) => (
+                      <SelectItem key={city} value={city}>
+                        {city}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="relative flex-1">
