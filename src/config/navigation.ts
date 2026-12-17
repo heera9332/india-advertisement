@@ -14,89 +14,53 @@ export interface NavSection {
 
 export const marketingNav: NavItem[] = [
   {
-    title: "Features",
-    href: "#features",
+    title: "Categories",
+    href: "#categories",
   },
   {
-    title: "Dashboards",
-    href: "#dashboards",
+    title: "Businesses",
+    href: "#businesses",
   },
   {
-    title: "Components",
-    href: "#components",
+    title: "Cities",
+    href: "#locations",
   },
   {
-    title: "Documentation",
-    href: "#documentation",
+    title: "For Business",
+    href: "#for-business",
+  },
+  {
+    title: "Pricing",
+    href: "#pricing",
   },
 ]
 
 export const footerNav: NavSection[] = [
   {
-    title: "Product",
+    title: "Discover",
     items: [
-      { title: "Features", href: "#features" },
-      { title: "Dashboards", href: "#dashboards" },
-      { title: "Components", href: "#components" },
+      { title: "Categories", href: "#categories" },
+      { title: "Featured Businesses", href: "#businesses" },
+      { title: "Browse Cities", href: "#locations" },
+      { title: "Ranking & Trust", href: "#trust" },
     ],
   },
   {
-    title: "Resources",
+    title: "For Business",
     items: [
-      { title: "Documentation", href: "#documentation" },
-      { title: "GitHub", href: "https://github.com/heera9332/india-advertisement", external: true },
+      { title: "List Your Business", href: "/sign-up" },
+      { title: "Freemium Plans", href: "#pricing" },
+      { title: "Local Advertising", href: "#for-business" },
+      { title: "Business Dashboard", href: "/dashboard" },
     ],
   },
   {
-    title: "Company",
+    title: "Platform",
     items: [
-      { title: "About", href: "#" },
-      { title: "Changelog", href: "#" },
+      { title: "Sign In", href: "/sign-in" },
+      { title: "Reports & Analytics", href: "/dashboard/reports" },
+      { title: "Reviews Moderation", href: "/dashboard/reviews" },
+      { title: "Help Center", href: "/dashboard/help-center" },
     ],
   },
 ]
-
-export const dashboardTypes = [
-  {
-    title: "SaaS",
-    description: "Subscription metrics, MRR growth, churn rates, and user engagement tracking.",
-    href: "/dashboard",
-    badge: "Popular",
-    icon: "Boxes",
-  },
-  {
-    title: "Analytics",
-    description: "Deep-dive cohort analysis, conversion funnels, event tracking, and session depth.",
-    href: "/dashboard",
-    badge: "Real-time",
-    icon: "BarChart3",
-  },
-  {
-    title: "E-commerce",
-    description: "SKU-level performance, order fulfillment, refund flows, and inventory alerts.",
-    href: "/dashboard",
-    badge: "Transactional",
-    icon: "ShoppingBag",
-  },
-  {
-    title: "CRM",
-    description: "Contact lifecycles, deal stages, pipeline velocity, and team quotas.",
-    href: "/dashboard",
-    badge: "Pipelines",
-    icon: "Users",
-  },
-  {
-    title: "Project Management",
-    description: "Sprint velocity, milestone tracking, resource allocation, and task boards.",
-    href: "/dashboard",
-    badge: "Agile",
-    icon: "Kanban",
-  },
-  {
-    title: "Finance",
-    description: "Cash flow reconciliations, invoice management, tax reporting, and balance sheets.",
-    href: "/dashboard",
-    badge: "Audit-ready",
-    icon: "Landmark",
-  },
-] as const

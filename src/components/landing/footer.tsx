@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/routing"
-import { LayoutDashboard } from "lucide-react"
+import { Compass, ShieldCheck } from "lucide-react"
 import { siteConfig } from "@/config/site"
 import { footerNav } from "@/config/navigation"
 
@@ -14,8 +14,8 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2.5 font-bold tracking-tight text-foreground"
             >
-              <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <LayoutDashboard className="size-4" />
+              <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Compass className="size-4" />
               </span>
               <span className="font-heading text-lg font-semibold tracking-tight">
                 {siteConfig.name}
@@ -24,6 +24,10 @@ export function Footer() {
             <p className="max-w-sm text-xs text-muted-foreground leading-relaxed">
               {siteConfig.description}
             </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-[11px] font-medium text-foreground">
+              <ShieldCheck className="size-3.5 text-primary" />
+              <span>Verified Directory • Clearly Labelled Sponsored Ads</span>
+            </div>
           </div>
 
           {/* Navigation Links Columns */}
@@ -59,17 +63,15 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Bottom Bar with Copyright */}
+        {/* Bottom Bar */}
         <div className="mt-12 pt-6 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>© 2026 {siteConfig.name}. All rights reserved.</p>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span>Next.js 16</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px]">
+            <span>English &amp; हिन्दी</span>
             <span>•</span>
-            <span>TypeScript</span>
+            <span>Web + PWA</span>
             <span>•</span>
-            <span>Tailwind CSS</span>
-            <span>•</span>
-            <span>shadcn/ui</span>
+            <span>Razorpay Ready</span>
           </div>
         </div>
       </div>
