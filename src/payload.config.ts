@@ -18,6 +18,28 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: ' — India Advertisement Admin',
+      description:
+        'National business discovery and local advertising administration panel.',
+      icons: [
+        { rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' },
+        { rel: 'icon', url: '/favicon.ico' },
+        { rel: 'apple-touch-icon', url: '/apple-icon.png' },
+      ],
+      openGraph: {
+        title: 'India Advertisement Admin',
+        description:
+          'National business discovery and local advertising administration panel.',
+        siteName: 'India Advertisement',
+      },
+    },
+    components: {
+      graphics: {
+        Logo: '@/components/payload/AdminLogo#AdminLogo',
+        Icon: '@/components/payload/AdminIcon#AdminIcon',
+      },
+    },
   },
   collections: [Users, Media],
   globals: [ThemeSettingsGlobal],
