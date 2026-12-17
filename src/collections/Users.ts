@@ -33,6 +33,11 @@ function buildBaseAddressFields(): Field[] {
       name: 'city',
       label: 'Town / City',
       type: 'text',
+      admin: {
+        components: {
+          Field: '@/components/payload/CitySelectField#CitySelectField',
+        },
+      },
     },
     {
       name: 'address1',

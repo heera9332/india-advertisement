@@ -35,6 +35,7 @@ import {
   INITIAL_SHIPPING_ADDRESS,
   INITIAL_USER_PROFILE,
 } from "../data/initial-addresses"
+import { getCountryByCode } from "../data/countries"
 import { INITIAL_PAYMENT_METHODS } from "../data/initial-payments"
 
 export function UserProfileSettings() {
@@ -68,21 +69,33 @@ export function UserProfileSettings() {
   const [paymentMethods, setPaymentMethods] = React.useState<PaymentMethod[]>(INITIAL_PAYMENT_METHODS)
 
   React.useEffect(() => {
-    try {
-      const savedProfile = localStorage.getItem("adminkit_user_profile")
-      if (savedProfile) setProfile(JSON.parse(savedProfile))
+    queueMicrotask(() => {
+      try {
+        const savedProfile = localStorage.getItem("adminkit_user_profile")
+        if (savedProfile) setProfile(JSON.parse(savedProfile))
 
-      const savedBilling = localStorage.getItem("adminkit_billing_address")
-      if (savedBilling) setBillingAddress(JSON.parse(savedBilling))
+        const savedBilling = localStorage.getItem("adminkit_billing_address")
+        if (savedBilling) {
+          const parsed = JSON.parse(savedBilling) as BillingAddress
+          if (parsed?.country && getCountryByCode(parsed.country)) {
+            setBillingAddress(parsed)
+          }
+        }
 
-      const savedShipping = localStorage.getItem("adminkit_shipping_address")
-      if (savedShipping) setShippingAddress(JSON.parse(savedShipping))
+        const savedShipping = localStorage.getItem("adminkit_shipping_address")
+        if (savedShipping) {
+          const parsed = JSON.parse(savedShipping) as ShippingAddress
+          if (parsed?.country && getCountryByCode(parsed.country)) {
+            setShippingAddress(parsed)
+          }
+        }
 
-      const savedPayments = localStorage.getItem("adminkit_payment_methods")
-      if (savedPayments) setPaymentMethods(JSON.parse(savedPayments))
-    } catch {
-      // Ignore JSON error
-    }
+        const savedPayments = localStorage.getItem("adminkit_payment_methods")
+        if (savedPayments) setPaymentMethods(JSON.parse(savedPayments))
+      } catch {
+        // Ignore JSON error
+      }
+    })
   }, [])
 
   // Synchronize active tab with URL query parameter when tab changes
